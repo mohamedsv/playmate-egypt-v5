@@ -1,0 +1,2370 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PLAYMATE - Find Your Team. Play Your Game.</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        pitch: {
+                            DEFAULT: '#CCFF00',
+                            glow: '#D4FF00',
+                            dark: '#A6D900',
+                            muted: 'rgba(204, 255, 0, 0.15)'
+                        },
+                        darkBg: '#090D16',
+                        cardBg: '#131B2E',
+                        cardHover: '#1C2744',
+                        slateBorder: '#1E293B'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #090D16;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #090D16; }
+        ::-webkit-scrollbar-thumb { background: #1E293B; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #CCFF00; }
+        .pitch-pattern {
+            background-color: #090D16;
+            background-image: radial-gradient(rgba(204, 255, 0, 0.08) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+        .glass-panel {
+            background: rgba(19, 27, 46, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+    
+        html.light-theme body {
+            background-color: #F4F6F9;
+            color: #0F172A;
+            background-image: radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 0);
+        }
+        html.light-theme .glass-panel {
+            background: rgba(255, 255, 255, 0.92);
+            border-color: #CBD5E1;
+            color: #0F172A;
+        }
+        html.light-theme .bg-cardBg,
+        html.light-theme .bg-slate-900,
+        html.light-theme .bg-slate-950 {
+            background-color: #FFFFFF !important;
+            border-color: #CBD5E1 !important;
+            color: #0F172A !important;
+        }
+        html.light-theme .bg-slate-800 {
+            background-color: #E2E8F0 !important;
+            border-color: #CBD5E1 !important;
+            color: #0F172A !important;
+        }
+        html.light-theme .text-white {
+            color: #0F172A !important;
+        }
+        html.light-theme .text-slate-300,
+        html.light-theme .text-slate-400 {
+            color: #475569 !important;
+        }
+        html.light-theme input,
+        html.light-theme select,
+        html.light-theme textarea {
+            background-color: #F8FAFC !important;
+            color: #0F172A !important;
+            border-color: #94A3B8 !important;
+        }
+        html.light-theme .text-pitch {
+            color: #4D7C0F !important;
+        }
+        html.light-theme .bg-pitch {
+            background-color: #A3E635 !important;
+            color: #090D16 !important;
+        }
+
+    </style>
+</head>
+<body class="pitch-pattern min-h-screen flex flex-col justify-between selection:bg-pitch selection:text-black">
+
+    <!-- TOP ANNOUNCEMENT BANNER -->
+    <div id="safetyBanner" class="bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-600 text-black px-4 py-2 text-xs md:text-sm font-semibold flex justify-between items-center z-50">
+        <div class="flex items-center space-x-2 container mx-auto">
+            <i class="fa-solid fa-shield-halved text-lg"></i>
+            <span><strong>Safety Notice:</strong> PLAYMATE enforces age-group separation (Youth 12–17 & Adult 18+). Matches auto-expire after 5 days. Phone numbers remain strictly masked.</span>
+        </div>
+        <button onclick="document.getElementById('safetyBanner').style.display='none'" class="text-black hover:opacity-75 font-bold px-2">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <!-- MAIN NAVBAR -->
+    <header class="sticky top-0 z-40 glass-panel border-b border-slateBorder">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- BRAND LOGO -->
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('home')">
+                    <div class="w-11 h-11 bg-pitch rounded-xl flex items-center justify-center text-black font-black text-2xl shadow-lg shadow-pitch/20 transform -rotate-3 hover:rotate-0 transition-transform">
+                        <i class="fa-solid fa-futbol"></i>
+                    </div>
+                    <div>
+                        <span class="text-2xl font-extrabold tracking-wider text-white">PLAY<span class="text-pitch">MATE</span></span>
+                        <span class="block text-[10px] uppercase font-bold text-slate-400 tracking-widest -mt-1">Matchmaking & Squads</span>
+                    </div>
+                </div>
+
+                <!-- DESKTOP NAVIGATION LINKS -->
+                <nav class="hidden lg:flex items-center space-x-1">
+                    <button onclick="switchTab('home')" id="nav-home" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold text-pitch hover:text-pitch transition flex items-center space-x-1.5">
+                        <i class="fa-solid fa-house text-xs"></i><span>Home</span>
+                    </button>
+                    <button onclick="switchTab('find-match')" id="nav-find-match" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-300 hover:text-pitch transition flex items-center space-x-1.5">
+                        <i class="fa-solid fa-magnifying-glass text-xs"></i><span>Find Match</span>
+                    </button>
+                    <button onclick="switchTab('map')" id="nav-map" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-300 hover:text-pitch transition flex items-center space-x-1.5">
+                        <i class="fa-solid fa-map-location-dot text-xs"></i><span>Pitch Map</span>
+                    </button>
+                    <button onclick="switchTab('tournaments')" id="nav-tournaments" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-300 hover:text-pitch transition flex items-center space-x-1.5">
+                        <i class="fa-solid fa-trophy text-xs"></i><span>Tournaments</span>
+                    </button>
+                    <button onclick="switchTab('leaderboard')" id="nav-leaderboard" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-300 hover:text-pitch transition flex items-center space-x-1.5">
+                        <i class="fa-solid fa-chart-simple text-xs"></i><span>Leaderboard</span>
+                    </button>
+                    <button onclick="switchTab('talent')" id="nav-talent" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-300 hover:text-pitch transition flex items-center space-x-1.5">
+                        <i class="fa-solid fa-eye text-xs"></i><span>Scout Hub</span>
+                    </button>
+                    <button onclick="switchTab('friends')" id="nav-friends" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-300 hover:text-pitch transition flex items-center space-x-1.5 relative">
+                        <i class="fa-solid fa-users text-xs"></i><span>Friends</span>
+                        <span id="friendsCountBadge" class="bg-pitch text-black text-[10px] font-black px-1.5 rounded-full">0</span>
+                    </button>
+                    <button onclick="switchTab('settings')" id="nav-settings" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold text-slate-300 hover:text-pitch transition" title="Settings">
+                        <i class="fa-solid fa-gear"></i>
+                    </button>
+                </nav>
+
+                <!-- USER STATUS & CREATE ACTION -->
+                <div class="hidden sm:flex items-center space-x-3">
+                    <span id="hostActivePill" class="hidden bg-red-600 text-white text-[10px] font-black px-2.5 py-1 rounded-full uppercase tracking-wider animate-pulse">
+                        Host Admin Active
+                    </span>
+                    <button onclick="openCreateMatchModal()" class="bg-pitch hover:bg-pitch-glow text-black font-extrabold px-4 py-2.5 rounded-xl text-sm transition transform hover:scale-105 shadow-md shadow-pitch/20 flex items-center space-x-2">
+                        <i class="fa-solid fa-circle-plus"></i><span>Create Match</span>
+                    </button>
+                    <div onclick="switchTab('profile')" class="flex items-center space-x-2.5 bg-cardBg border border-slateBorder p-1.5 pr-4 rounded-full cursor-pointer hover:border-pitch transition">
+                        <img id="currentUserAvatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80" alt="Avatar" class="w-8 h-8 rounded-full object-cover border border-pitch">
+                        <div class="text-left">
+                            <p id="currentUserName" class="text-xs font-bold leading-none text-white">Guest Player</p>
+                            <span id="currentUserSub" class="text-[10px] text-pitch font-semibold">MID • 24y</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MOBILE MENU TOGGLE -->
+                <div class="flex lg:hidden items-center space-x-2">
+                    <button onclick="openCreateMatchModal()" class="bg-pitch text-black px-3 py-1.5 rounded-lg text-xs font-bold">
+                        <i class="fa-solid fa-plus"></i> Match
+                    </button>
+                    <button onclick="toggleMobileNav()" class="text-slate-300 hover:text-white p-2">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MOBILE NAVIGATION DRAWER -->
+        <div id="mobileDrawer" class="hidden lg:hidden border-t border-slateBorder bg-darkBg/95 px-4 pt-3 pb-6 space-y-2">
+            <button onclick="switchTab('home'); toggleMobileNav();" class="w-full text-left px-3 py-2 rounded-lg font-medium text-slate-200 hover:bg-cardBg hover:text-pitch flex items-center space-x-3"><i class="fa-solid fa-house w-5 text-pitch"></i><span>Home</span></button>
+            <button onclick="switchTab('find-match'); toggleMobileNav();" class="w-full text-left px-3 py-2 rounded-lg font-medium text-slate-200 hover:bg-cardBg hover:text-pitch flex items-center space-x-3"><i class="fa-solid fa-magnifying-glass w-5 text-pitch"></i><span>Find Match</span></button>
+            <button onclick="switchTab('map'); toggleMobileNav();" class="w-full text-left px-3 py-2 rounded-lg font-medium text-slate-200 hover:bg-cardBg hover:text-pitch flex items-center space-x-3"><i class="fa-solid fa-map-location-dot w-5 text-pitch"></i><span>Pitch Map</span></button>
+            <button onclick="switchTab('tournaments'); toggleMobileNav();" class="w-full text-left px-3 py-2 rounded-lg font-medium text-slate-200 hover:bg-cardBg hover:text-pitch flex items-center space-x-3"><i class="fa-solid fa-trophy w-5 text-pitch"></i><span>Tournaments</span></button>
+            <button onclick="switchTab('leaderboard'); toggleMobileNav();" class="w-full text-left px-3 py-2 rounded-lg font-medium text-slate-200 hover:bg-cardBg hover:text-pitch flex items-center space-x-3"><i class="fa-solid fa-chart-simple w-5 text-pitch"></i><span>Leaderboard</span></button>
+            <button onclick="switchTab('talent'); toggleMobileNav();" class="w-full text-left px-3 py-2 rounded-lg font-medium text-slate-200 hover:bg-cardBg hover:text-pitch flex items-center space-x-3"><i class="fa-solid fa-eye w-5 text-pitch"></i><span>Talent Scout Hub</span></button>
+            <button onclick="switchTab('friends'); toggleMobileNav();" class="w-full text-left px-3 py-2 rounded-lg font-medium text-slate-200 hover:bg-cardBg hover:text-pitch flex items-center space-x-3"><i class="fa-solid fa-users w-5 text-pitch"></i><span>Friends & Community</span></button>
+            <button onclick="switchTab('profile'); toggleMobileNav();" class="w-full text-left px-3 py-2 rounded-lg font-medium text-slate-200 hover:bg-cardBg hover:text-pitch flex items-center space-x-3"><i class="fa-solid fa-user w-5 text-pitch"></i><span>My Profile</span></button>
+            <button onclick="switchTab('settings'); toggleMobileNav();" class="w-full text-left px-3 py-2 rounded-lg font-medium text-slate-200 hover:bg-cardBg hover:text-pitch flex items-center space-x-3"><i class="fa-solid fa-gear w-5 text-pitch"></i><span>Settings</span></button>
+        </div>
+    </header>
+
+    <!-- CONTENT WRAPPER -->
+    <main class="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-8 max-w-7xl">
+
+        <!-- ================= PAGE 1: HOMEPAGE ================= -->
+        <section id="tab-home" class="tab-content space-y-10">
+            <!-- HERO BANNER -->
+            <div class="relative rounded-3xl overflow-hidden bg-gradient-to-r from-cardBg via-slate-900 to-black border border-slateBorder p-8 md:p-12">
+                <div class="relative z-10 max-w-2xl space-y-5">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="inline-flex items-center space-x-2 bg-pitch/10 text-pitch border border-pitch/30 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
+                            <i class="fa-solid fa-bolt"></i><span>Live Matchmaking</span>
+                        </span>
+                        <span class="inline-flex items-center space-x-1.5 bg-slate-900 text-slate-300 border border-slate-700 px-3 py-1 rounded-full text-xs font-bold">
+                            <i class="fa-regular fa-clock text-pitch"></i><span>Matches auto-clear after 5 days</span>
+                        </span>
+                    </div>
+                    <h1 class="text-4xl md:text-6xl font-black tracking-tight text-white leading-none">
+                        Find Your Team.<br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-pitch to-yellow-300">Play Your Game.</span>
+                    </h1>
+                    <p class="text-slate-300 text-base md:text-lg leading-relaxed">
+                        Join live local matches, pair automatically with nearby players, save your player profile, and add friends across devices.
+                    </p>
+                    <div class="flex flex-wrap gap-3 pt-1">
+                        <button onclick="switchTab('find-match')" class="bg-pitch hover:bg-pitch-glow text-black font-extrabold px-6 py-3.5 rounded-xl text-sm transition transform hover:-translate-y-0.5 shadow-lg shadow-pitch/20 flex items-center space-x-2">
+                            <i class="fa-solid fa-magnifying-glass"></i><span>Find a Match</span>
+                        </button>
+                        <button onclick="openCreateMatchModal()" class="bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-bold px-6 py-3.5 rounded-xl text-sm transition flex items-center space-x-2">
+                            <i class="fa-solid fa-plus-circle text-pitch"></i><span>Organize a Match</span>
+                        </button>
+                        <button onclick="window.open('/qr', '_blank')" class="bg-slate-900 hover:bg-slate-800 text-pitch border border-pitch/40 font-bold px-5 py-3.5 rounded-xl text-sm transition flex items-center space-x-2">
+                            <i class="fa-solid fa-qrcode"></i><span>Permanent QR Code</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUICK FILTER BAR -->
+            <div class="bg-cardBg border border-slateBorder rounded-2xl p-4 md:p-6 shadow-xl">
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-400 mb-1">Pitch Format</label>
+                        <select id="homePitchFilter" onchange="applyHomeFilters()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm font-semibold text-white focus:outline-none focus:border-pitch">
+                            <option value="ALL">All Formats (5v5, 7v7, 11v11)</option>
+                            <option value="5-a-side">5-a-side</option>
+                            <option value="7-a-side">7-a-side</option>
+                            <option value="11-a-side">11-a-side</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-400 mb-1">Age Bracket</label>
+                        <select id="homeAgeFilter" onchange="applyHomeFilters()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm font-semibold text-white focus:outline-none focus:border-pitch">
+                            <option value="ALL">All Age Groups</option>
+                            <option value="12-17">12–17 Youth</option>
+                            <option value="18-25">18–25 Adults</option>
+                            <option value="26-35">26–35 Prime</option>
+                            <option value="36-50">36–50 Veterans</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-400 mb-1">Location / City</label>
+                        <select id="homeCityFilter" onchange="applyHomeFilters()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm font-semibold text-white focus:outline-none focus:border-pitch">
+                            <option value="ALL">All Nearby Venues</option>
+                            <option value="6th October Park">6th October Park</option>
+                            <option value="Cairo Turf Arena">Cairo Turf Arena</option>
+                            <option value="Downtown Pitch Hub">Downtown Pitch Hub</option>
+                            <option value="Zamalek Sports Club">Zamalek Sports Club</option>
+                        </select>
+                    </div>
+                    <div class="flex items-end">
+                        <button onclick="resetFilters()" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold py-2.5 rounded-xl text-sm border border-slate-700 transition">
+                            <i class="fa-solid fa-rotate-left mr-1"></i> Reset Filters
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LIVE SERVER & SMART MATCHMAKING BAR -->
+            <div class="bg-cardBg border border-pitch/40 rounded-3xl p-5 md:p-6 shadow-xl space-y-4">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="space-y-1">
+                        <div class="flex items-center space-x-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-pitch animate-ping"></span>
+                            <span class="text-xs font-black uppercase tracking-wider text-pitch">Live Server Synced</span>
+                            <span id="liveOnlineBadge" class="bg-slate-900 text-white border border-slate-700 text-xs font-extrabold px-2.5 py-0.5 rounded-full">1 Online</span>
+                        </div>
+                        <h3 class="text-xl font-black text-white">Smart Matchmaker & Live Queue</h3>
+                        <p id="queueStatusText" class="text-xs text-slate-400">Matches players by format, age bracket, and location instantly.</p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select id="qmFormat" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-white">
+                            <option value="5-a-side">5-a-side</option>
+                            <option value="7-a-side">7-a-side</option>
+                            <option value="11-a-side">11-a-side</option>
+                        </select>
+                        <select id="qmAgeGroup" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-white">
+                            <option value="12-17">12–17 Youth</option>
+                            <option value="18-25" selected>18–25 Adults</option>
+                            <option value="26-35">26–35 Prime</option>
+                            <option value="36-50">36–50 Veterans</option>
+                        </select>
+                        <button id="quickMatchBtn" onclick="toggleQuickMatchQueue()" class="bg-pitch hover:bg-pitch-glow text-black font-extrabold px-5 py-2.5 rounded-xl text-xs transition shadow-lg shadow-pitch/20 flex items-center space-x-2">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i><span>Find Match With Real Players</span>
+                        </button>
+                    </div>
+                </div>
+                <div id="liveQueuePills" class="flex flex-wrap gap-2 text-xs"></div>
+            </div>
+
+            <!-- LIVE FEATURED MATCHES SECTION -->
+            <div class="space-y-6">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end">
+                    <div>
+                        <h2 class="text-2xl font-black text-white flex items-center space-x-2">
+                            <span class="w-3 h-3 rounded-full bg-pitch inline-block animate-ping"></span>
+                            <span>Live Open Matches</span>
+                        </h2>
+                        <p class="text-slate-400 text-sm">Join an existing squad or remove matches you created (Host Admin can delete any match).</p>
+                    </div>
+                    <button onclick="switchTab('find-match')" class="mt-2 sm:mt-0 text-pitch font-bold text-sm hover:underline flex items-center space-x-1">
+                        <span>View All Matches</span> <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+
+                <div id="homeMatchesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 2: FIND A MATCH ================= -->
+        <section id="tab-find-match" class="tab-content hidden space-y-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div>
+                    <h2 class="text-3xl font-black text-white">Find or Host a Match</h2>
+                    <p class="text-slate-400 text-sm">Filter matches by age bracket, position needed, and preferred pitch venue.</p>
+                </div>
+                <button onclick="openCreateMatchModal()" class="bg-pitch hover:bg-pitch-glow text-black font-extrabold px-5 py-3 rounded-xl text-sm transition shadow-md shadow-pitch/20 flex items-center space-x-2">
+                    <i class="fa-solid fa-plus-circle"></i><span>Create New Match</span>
+                </button>
+            </div>
+
+            <div class="bg-cardBg border border-slateBorder rounded-2xl p-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-400 uppercase mb-1">Search Keywords</label>
+                        <input type="text" id="filterSearch" onkeyup="renderFindMatches()" placeholder="Search pitch or host..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-pitch">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-400 uppercase mb-1">Position Needed</label>
+                        <select id="filterPosition" onchange="renderFindMatches()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-pitch">
+                            <option value="ALL">Any Position Needed</option>
+                            <option value="Goalkeeper">Goalkeeper</option>
+                            <option value="Defender">Defender</option>
+                            <option value="Midfielder">Midfielder</option>
+                            <option value="Forward">Forward</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-400 uppercase mb-1">Age Group</label>
+                        <select id="filterAge" onchange="renderFindMatches()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-pitch">
+                            <option value="ALL">All Age Brackets</option>
+                            <option value="12-17">12–17 Youth</option>
+                            <option value="18-25">18–25 Open</option>
+                            <option value="26-35">26–35 Adults</option>
+                            <option value="36-50">36–50 Masters</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-400 uppercase mb-1">Format</label>
+                        <select id="filterFormat" onchange="renderFindMatches()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-pitch">
+                            <option value="ALL">All Match Formats</option>
+                            <option value="5-a-side">5-a-side</option>
+                            <option value="7-a-side">7-a-side</option>
+                            <option value="11-a-side">11-a-side</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div id="allMatchesContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+
+        <!-- ================= PAGE 3: INTERACTIVE PITCH MAP ================= -->
+        <section id="tab-map" class="tab-content hidden space-y-6">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div>
+                    <h2 class="text-3xl font-black text-white">Google GPS & Pitch Locator</h2>
+                    <p class="text-slate-400 text-sm">Real-time GPS coordinates, Google Maps embed, and Haversine distance calculation.</p>
+                </div>
+                <button onclick="requestLiveGPS(true)" class="bg-pitch hover:bg-pitch-glow text-black font-extrabold px-5 py-2.5 rounded-xl text-xs transition shadow-lg shadow-pitch/20 flex items-center space-x-2">
+                    <i class="fa-solid fa-location-crosshairs"></i><span>Sync Live Google GPS</span>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 bg-slate-950 border border-slateBorder rounded-3xl p-4 relative min-h-[520px] flex flex-col justify-between overflow-hidden space-y-3">
+                    <div class="relative z-10 flex flex-wrap justify-between items-center gap-2 bg-slate-900/95 p-3 rounded-2xl border border-slate-800">
+                        <span class="text-xs font-bold text-slate-300 flex items-center space-x-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-pitch animate-pulse"></span>
+                            <span id="gpsCoordsDisplay">GPS: 29.9723° N, 30.9430° E (6th of October / Cairo)</span>
+                        </span>
+                        <div class="flex items-center space-x-2">
+                            <input type="text" id="mapSearchInput" placeholder="Search Google Maps pitch..." class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-white focus:outline-none focus:border-pitch">
+                            <button onclick="searchGoogleMapsPitch()" class="bg-slate-800 hover:bg-slate-700 text-pitch font-bold text-xs px-3 py-1 rounded-lg border border-slate-700">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="selectMapPitch('6th October Park')" class="bg-slate-900 hover:border-pitch text-xs font-bold text-white px-3 py-1.5 rounded-xl border border-slate-700 flex items-center space-x-1.5 transition">
+                            <i class="fa-solid fa-location-dot text-pitch"></i><span>6th October Park</span><span id="dist-6th October Park" class="text-[10px] text-pitch font-extrabold ml-1"></span>
+                        </button>
+                        <button onclick="selectMapPitch('Cairo Turf Arena')" class="bg-slate-900 hover:border-pitch text-xs font-bold text-white px-3 py-1.5 rounded-xl border border-slate-700 flex items-center space-x-1.5 transition">
+                            <i class="fa-solid fa-location-dot text-pitch"></i><span>Cairo Turf Arena</span><span id="dist-Cairo Turf Arena" class="text-[10px] text-pitch font-extrabold ml-1"></span>
+                        </button>
+                        <button onclick="selectMapPitch('Downtown Pitch Hub')" class="bg-slate-900 hover:border-pitch text-xs font-bold text-white px-3 py-1.5 rounded-xl border border-slate-700 flex items-center space-x-1.5 transition">
+                            <i class="fa-solid fa-location-dot text-pitch"></i><span>Downtown Pitch Hub</span><span id="dist-Downtown Pitch Hub" class="text-[10px] text-pitch font-extrabold ml-1"></span>
+                        </button>
+                        <button onclick="selectMapPitch('Zamalek Sports Club')" class="bg-slate-900 hover:border-pitch text-xs font-bold text-white px-3 py-1.5 rounded-xl border border-slate-700 flex items-center space-x-1.5 transition">
+                            <i class="fa-solid fa-location-dot text-pitch"></i><span>Zamalek Sports Club</span><span id="dist-Zamalek Sports Club" class="text-[10px] text-pitch font-extrabold ml-1"></span>
+                        </button>
+                    </div>
+
+                    <div class="bg-slate-900/95 border border-pitch/30 rounded-2xl p-3 space-y-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-extrabold text-pitch flex items-center space-x-1.5">
+                                <i class="fa-solid fa-crosshairs"></i><span>Choose Exact Location on Map</span>
+                            </span>
+                            <span id="pickedLocationLabel" class="text-[11px] font-mono text-slate-300">Selected: 6th October Park (29.9723, 30.9430)</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-4 gap-2 text-xs">
+                            <input type="text" id="customPinName" placeholder="Custom place name..." class="bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-1.5 text-white">
+                            <input type="number" step="0.0001" id="customPinLat" value="29.9723" placeholder="Latitude" class="bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-1.5 text-white font-mono">
+                            <input type="number" step="0.0001" id="customPinLng" value="30.9430" placeholder="Longitude" class="bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-1.5 text-white font-mono">
+                            <button type="button" onclick="applyCustomMapLocation()" class="bg-pitch hover:bg-pitch-glow text-black font-extrabold px-3 py-1.5 rounded-xl transition">Set Map Location</button>
+                        </div>
+                    </div>
+
+                    <div class="relative w-full h-[360px] rounded-2xl overflow-hidden border border-slate-800 bg-slate-900">
+                        <iframe id="googleMapIframe" width="100%" height="100%" style="border:0; filter: invert(90%) hue-rotate(180deg) contrast(95%);" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=29.9723,30.9430&t=&z=14&ie=UTF8&iwloc=&output=embed"></iframe>
+                    </div>
+
+                    <div class="text-xs text-slate-400 flex flex-wrap items-center justify-between gap-2">
+                        <span>Powered by Google Maps GPS • Distances calculated live.</span>
+                        <a id="externalGoogleMapsLink" href="https://www.google.com/maps/search/?api=1&query=29.9723,30.9430" target="_blank" rel="noopener noreferrer" class="text-pitch font-bold hover:underline flex items-center space-x-1">
+                            <span>Open in Google Maps App</span><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="bg-cardBg border border-slateBorder rounded-3xl p-6 flex flex-col justify-between space-y-6">
+                    <div>
+                        <div class="relative h-44 rounded-2xl overflow-hidden mb-4 border border-slate-700">
+                            <img id="mapPitchImg" src="https://images.unsplash.com/photo-1529900748604-07564a03e7a6?w=600&auto=format&fit=crop&q=80" alt="Pitch" class="w-full h-full object-cover">
+                            <span id="mapPitchSurface" class="absolute top-3 right-3 bg-black/80 text-pitch border border-pitch/30 text-xs font-bold px-3 py-1 rounded-full">FIFA Quality Pro 4G Turf</span>
+                        </div>
+                        <h3 id="mapPitchTitle" class="text-2xl font-black text-white mb-1">6th October Park</h3>
+                        <p id="mapPitchAddress" class="text-slate-400 text-xs mb-1">Central Axis, 6th of October City, Giza</p>
+                        <p id="mapPitchGpsTag" class="text-[11px] font-mono text-pitch mb-4">GPS: 29.9723° N, 30.9430° E</p>
+                        <div class="space-y-3 text-sm">
+                            <div class="flex justify-between border-b border-slate-800 pb-2"><span class="text-slate-400">GPS Distance:</span><span id="mapPitchDistance" class="font-extrabold text-pitch">0.0 km away</span></div>
+                            <div class="flex justify-between border-b border-slate-800 pb-2"><span class="text-slate-400">Amenities:</span><span id="mapPitchAmenities" class="font-bold text-white">LED Floodlights, Showers, Parking</span></div>
+                            <div class="flex justify-between border-b border-slate-800 pb-2"><span class="text-slate-400">Hourly Rate:</span><span id="mapPitchRate" class="font-bold text-pitch">1,750 EGP / Hour</span></div>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <button onclick="useSelectedPitchForNewMatch()" class="w-full bg-pitch hover:bg-pitch-glow text-black font-extrabold py-3 rounded-xl text-sm transition flex items-center justify-center space-x-2">
+                            <i class="fa-solid fa-plus-circle"></i><span>Create Match at This GPS Pitch</span>
+                        </button>
+                        <button onclick="filterByPitchName()" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-bold py-2.5 rounded-xl text-xs border border-slate-700 transition">View Active Matches Here</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 4: MATCH DETAILS & GROUP CHAT ================= -->
+        <section id="tab-match-details" class="tab-content hidden space-y-8">
+            <div class="flex justify-between items-center">
+                <button onclick="switchTab('find-match')" class="text-slate-400 hover:text-white text-sm font-bold flex items-center space-x-2">
+                    <i class="fa-solid fa-arrow-left"></i> <span>Back to Matches</span>
+                </button>
+                <button id="detailDeleteBtn" onclick="deleteMatchById(appState.currentMatchId)" class="hidden bg-red-600 hover:bg-red-500 text-white font-extrabold px-4 py-2 rounded-xl text-xs transition flex items-center space-x-1.5">
+                    <i class="fa-solid fa-trash"></i><span>Remove Match</span>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="bg-cardBg border border-slateBorder rounded-3xl p-6 md:p-8 space-y-6">
+                        <div class="flex flex-wrap justify-between items-start gap-4">
+                            <div>
+                                <div class="flex items-center space-x-3 mb-2">
+                                    <span id="detailFormatBadge" class="bg-pitch/20 text-pitch border border-pitch/30 text-xs font-bold px-3 py-1 rounded-full uppercase">5-a-side</span>
+                                    <span id="detailAgeBadge" class="bg-slate-800 text-slate-300 text-xs font-bold px-3 py-1 rounded-full">Age 18–25</span>
+                                </div>
+                                <h2 id="detailTitle" class="text-3xl font-black text-white">Match Title</h2>
+                                <p id="detailPitch" class="text-slate-400 text-sm mt-1">Pitch</p>
+                            </div>
+                            <div class="text-right bg-slate-900 border border-slate-800 px-5 py-3 rounded-2xl">
+                                <span class="block text-xs uppercase text-slate-400 font-bold">Cost / Player</span>
+                                <span id="detailCost" class="text-2xl font-black text-pitch">400 EGP</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 bg-slate-950 p-4 rounded-2xl border border-slate-800 text-center">
+                            <div><span class="block text-[10px] text-slate-400 uppercase font-bold">Date</span><span id="detailDate" class="text-sm font-bold text-white">Today</span></div>
+                            <div><span class="block text-[10px] text-slate-400 uppercase font-bold">Kickoff Time</span><span id="detailTime" class="text-sm font-bold text-white">20:00</span></div>
+                            <div><span class="block text-[10px] text-slate-400 uppercase font-bold">Squad Progress</span><span id="detailSpots" class="text-sm font-bold text-pitch">0 / 10</span></div>
+                            <div><span class="block text-[10px] text-slate-400 uppercase font-bold">Host</span><span id="detailHost" class="text-sm font-bold text-white">Host</span></div>
+                        </div>
+
+                        <div>
+                            <h3 class="text-lg font-black text-white mb-4">Confirmed Squad Roster</h3>
+                            <div id="detailRosterList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-800 flex justify-between items-center">
+                            <span class="text-xs text-slate-400">Slots update live for all players.</span>
+                            <button id="detailJoinBtn" onclick="toggleJoinCurrentMatch()" class="bg-pitch hover:bg-pitch-glow text-black font-extrabold px-8 py-3 rounded-xl transition shadow-lg">Join This Match</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LIVE MATCH GROUP CHAT -->
+                <div class="bg-cardBg border border-slateBorder rounded-3xl p-6 flex flex-col h-[550px]">
+                    <div class="border-b border-slate-800 pb-3 mb-4 flex justify-between items-center">
+                        <div>
+                            <h3 class="font-black text-white text-base">Match Group Chat</h3>
+                            <p class="text-xs text-slate-400">Real-time squad chat</p>
+                        </div>
+                        <span class="w-3 h-3 rounded-full bg-emerald-400 animate-pulse"></span>
+                    </div>
+                    <div id="matchChatMessages" class="flex-grow overflow-y-auto space-y-3 pr-2 mb-4 text-xs"></div>
+                    <form onsubmit="sendMatchMessage(event)" class="flex items-center space-x-2 pt-2 border-t border-slate-800">
+                        <input type="text" id="matchChatInput" placeholder="Type message..." class="flex-grow bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-pitch">
+                        <button type="submit" class="bg-pitch text-black font-bold px-4 py-2.5 rounded-xl hover:bg-pitch-glow transition"><i class="fa-solid fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+<!-- ================= PAGE 5: TOURNAMENTS ================= -->
+        <section id="tab-tournaments" class="tab-content hidden space-y-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div>
+                    <h2 class="text-3xl font-black text-white">Football Tournaments</h2>
+                    <p class="text-slate-400 text-sm">Track the ongoing tournament live, view standings &amp; fixtures, or register your squad.</p>
+                </div>
+                <button onclick="openRegisterTeamModal()" class="bg-pitch text-black font-extrabold px-5 py-3 rounded-xl text-sm hover:bg-pitch-glow transition">
+                    + Register Your Team
+                </button>
+            </div>
+
+            <!-- ONGOING TOURNAMENT LIVE CARD -->
+            <div class="bg-cardBg border border-pitch/40 rounded-3xl p-6 md:p-8 space-y-6 shadow-xl">
+                <div class="flex flex-wrap justify-between items-center gap-4 border-b border-slate-800 pb-4">
+                    <div class="space-y-1">
+                        <div class="flex items-center space-x-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+                            <span class="text-xs font-black text-emerald-400 uppercase tracking-widest">Ongoing Tournament • Matchday 3 of 5</span>
+                        </div>
+                        <h3 class="text-2xl font-black text-white">6th October Champions Cup 2026</h3>
+                        <p class="text-xs text-slate-400">Venue: 6th October Park &amp; Cairo Turf Arena • Format: 5-a-side Knockout &amp; Group Stage</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="bg-emerald-950 text-emerald-400 text-xs font-bold px-3 py-1.5 rounded-lg border border-emerald-800">Prize Pool: 150,000 EGP</span>
+                        <span class="bg-slate-900 text-pitch text-xs font-extrabold px-3 py-1.5 rounded-lg border border-pitch/30">LIVE NOW</span>
+                    </div>
+                </div>
+
+                <!-- LIVE MATCH TICKER & STANDINGS -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-extrabold uppercase text-pitch">Live &amp; Recent Fixtures</span>
+                            <button type="button" onclick="simulateLiveGoal()" class="bg-pitch/20 hover:bg-pitch/30 text-pitch border border-pitch/40 text-[10px] font-extrabold px-2.5 py-1 rounded-lg transition">+ Log Live Goal</button>
+                        </div>
+                        <div id="ongoingFixturesList" class="space-y-2.5 text-xs"></div>
+                    </div>
+
+                    <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-extrabold uppercase text-pitch">Live Tournament Standings</span>
+                            <span class="text-[11px] text-slate-400">PTS / W / D / L</span>
+                        </div>
+                        <div id="ongoingStandingsList" class="space-y-2 text-xs"></div>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-extrabold uppercase text-slate-400 mb-3">Registered Squads</h4>
+                    <div id="registeredTeamsList" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 6: LEADERBOARD ================= -->
+        <section id="tab-leaderboard" class="tab-content hidden space-y-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div>
+                    <h2 class="text-3xl font-black text-white">Player Leaderboard</h2>
+                    <p class="text-slate-400 text-sm">Live ranking of registered PLAYMATE players.</p>
+                </div>
+                <div class="flex space-x-2">
+                    <button onclick="sortLeaderboardBy('goals')" class="bg-pitch text-black text-xs font-extrabold px-4 py-2 rounded-xl">Sort by Goals</button>
+                    <button onclick="sortLeaderboardBy('rating')" class="bg-slate-800 text-slate-300 hover:text-white text-xs font-bold px-4 py-2 rounded-xl border border-slate-700">Sort by Rating</button>
+                </div>
+            </div>
+
+            <div class="bg-cardBg border border-slateBorder rounded-3xl overflow-hidden shadow-xl">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm text-slate-300">
+                        <thead class="bg-slate-950 text-xs uppercase font-extrabold text-slate-400 border-b border-slateBorder">
+                            <tr>
+                                <th class="py-4 px-6">Rank</th>
+                                <th class="py-4 px-6">Player</th>
+                                <th class="py-4 px-6">Position</th>
+                                <th class="py-4 px-6">Age</th>
+                                <th class="py-4 px-6">Goals</th>
+                                <th class="py-4 px-6">Assists</th>
+                                <th class="py-4 px-6">Rating</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboardBody" class="divide-y divide-slate-800"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+<!-- ================= PAGE 7: TALENT SCOUT HUB ================= -->
+        <section id="tab-talent" class="tab-content hidden space-y-8">
+            <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 md:p-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+                <div class="space-y-2">
+                    <span class="bg-pitch/20 text-pitch border border-pitch/30 text-xs font-bold px-3 py-1 rounded-full uppercase">Scout Network Active</span>
+                    <h2 class="text-3xl font-black text-white">Football Talent &amp; Scout Hub</h2>
+                    <p class="text-slate-400 text-sm max-w-xl">Opt in as a player or configure scout options, filter by position/age/region, send trial invites, and manage your shortlist.</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="toggleScoutOptIn()" id="scoutOptInBtn" class="bg-pitch text-black font-extrabold px-5 py-3 rounded-xl text-sm hover:bg-pitch-glow transition shadow-lg">
+                        Opt-In My Profile
+                    </button>
+                    <button onclick="openScoutOptionsModal()" class="bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-bold px-5 py-3 rounded-xl text-sm transition">
+                        <i class="fa-solid fa-sliders text-pitch mr-1.5"></i>Scout Options
+                    </button>
+                </div>
+            </div>
+
+            <!-- SCOUT FILTER & QUICK OPTIONS BAR -->
+            <div class="bg-cardBg border border-slateBorder rounded-2xl p-4 md:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+                <div>
+                    <label class="block font-bold text-slate-400 uppercase mb-1">Scout Role</label>
+                    <select id="scoutRoleFilter" onchange="renderScoutGrid()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white font-semibold">
+                        <option value="ALL">All Scouts &amp; Players</option>
+                        <option value="Academy Scout">Academy Scout</option>
+                        <option value="First-Team Analyst">First-Team Analyst</option>
+                        <option value="Trial Coordinator">Trial Coordinator</option>
+                        <option value="Player Prospect">Player Prospect</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-400 uppercase mb-1">Target Position</label>
+                    <select id="scoutPosFilter" onchange="renderScoutGrid()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white font-semibold">
+                        <option value="ALL">Any Position</option>
+                        <option value="Goalkeeper">Goalkeeper</option>
+                        <option value="Defender">Defender</option>
+                        <option value="Midfielder">Midfielder</option>
+                        <option value="Forward">Forward</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-400 uppercase mb-1">Age Bracket</label>
+                    <select id="scoutAgeFilter" onchange="renderScoutGrid()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white font-semibold">
+                        <option value="ALL">All Ages</option>
+                        <option value="12-17">12–17 Youth</option>
+                        <option value="18-25">18–25 Adults</option>
+                        <option value="26-35">26–35 Prime</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-400 uppercase mb-1">Active Scout Mode</label>
+                    <select id="scoutActiveMode" onchange="saveScoutQuickPrefs()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-pitch font-bold">
+                        <option value="Open Trials">Open Trials</option>
+                        <option value="6th October &amp; Giza">6th October &amp; Giza</option>
+                        <option value="Greater Cairo">Greater Cairo</option>
+                        <option value="Highlight Review">Highlight Review</option>
+                    </select>
+                </div>
+                <div class="flex items-end">
+                    <button type="button" onclick="toggleShortlistView()" id="shortlistFilterBtn" class="w-full bg-slate-800 hover:bg-slate-700 text-pitch border border-pitch/40 font-extrabold py-2 px-3 rounded-xl transition">
+                        Shortlist (<span id="scoutShortlistCount">0</span>)
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="scoutCardsGrid"></div>
+        </section>
+
+        <!-- ================= PAGE 8: FRIENDS & COMMUNITY PLAYERS ================= -->
+        <section id="tab-friends" class="tab-content hidden space-y-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div>
+                    <h2 class="text-3xl font-black text-white">Friends & Saved Players</h2>
+                    <p class="text-slate-400 text-sm">Add other PLAYMATE players by username or browse saved users on the server.</p>
+                </div>
+                <button onclick="openAddFriendModal()" class="bg-pitch hover:bg-pitch-glow text-black font-extrabold px-5 py-2.5 rounded-xl text-sm transition">
+                    + Add User / Friend
+                </button>
+            </div>
+
+            <!-- MY SAVED FRIENDS -->
+            <div class="space-y-4">
+                <h3 class="text-lg font-black text-white">My Friends List</h3>
+                <div id="friendsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5"></div>
+            </div>
+
+            <!-- ALL REGISTERED SERVER USERS DIRECTORY -->
+            <div class="space-y-4 pt-4 border-t border-slate-800">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <h3 class="text-lg font-black text-white">All Saved Players on PLAYMATE</h3>
+                    <input type="text" id="directorySearch" onkeyup="renderDirectory()" placeholder="Search saved players..." class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-pitch">
+                </div>
+                <div id="allUsersDirectoryGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5"></div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 9: USER PROFILE ================= -->
+        <section id="tab-profile" class="tab-content hidden space-y-8">
+            <div class="bg-cardBg border border-slateBorder rounded-3xl p-6 md:p-8 relative">
+                <div class="flex flex-col md:flex-row items-center md:items-start gap-6">
+                    <img id="profileImgDisplay" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&auto=format&fit=crop&q=80" alt="Profile" class="w-32 h-32 rounded-3xl object-cover border-2 border-pitch shadow-xl">
+                    <div class="space-y-3 text-center md:text-left flex-grow">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
+                            <div>
+                                <h2 id="profileNameDisplay" class="text-3xl font-black text-white">Player</h2>
+                                <p id="profilePosDisplay" class="text-pitch font-bold text-sm">Midfielder • 24 Years Old</p>
+                            </div>
+                            <button onclick="switchTab('settings')" class="bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold px-4 py-2 rounded-xl text-xs border border-slate-700">
+                                <i class="fa-solid fa-pen-to-square mr-1"></i> Edit Profile
+                            </button>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-slate-800">
+                            <div class="bg-slate-950 p-3 rounded-2xl text-center border border-slate-800">
+                                <span id="profStatFriends" class="block text-xl font-black text-white">0</span>
+                                <span class="text-[10px] text-slate-400 font-bold uppercase">Saved Friends</span>
+                            </div>
+                            <div class="bg-slate-950 p-3 rounded-2xl text-center border border-slate-800">
+                                <span id="profStatMatches" class="block text-xl font-black text-pitch">0</span>
+                                <span class="text-[10px] text-slate-400 font-bold uppercase">Active Matches</span>
+                            </div>
+                            <div class="bg-slate-950 p-3 rounded-2xl text-center border border-slate-800">
+                                <span id="profStatScout" class="block text-xl font-black text-cyan-400">Off</span>
+                                <span class="text-[10px] text-slate-400 font-bold uppercase">Scout Status</span>
+                            </div>
+                            <div class="bg-slate-950 p-3 rounded-2xl text-center border border-slate-800">
+                                <span class="block text-xl font-black text-yellow-400">Synced</span>
+                                <span class="text-[10px] text-slate-400 font-bold uppercase">Server Profile</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 10: SETTINGS (24 OPTIONS + MASTER & ADMIN KEYS) ================= -->
+        <section id="tab-settings" class="tab-content hidden space-y-8">
+            <div class="max-w-3xl mx-auto bg-cardBg border border-slateBorder rounded-3xl p-6 md:p-8 space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4">
+                    <div>
+                        <h2 class="text-2xl font-black text-white">PLAYMATE Egypt Settings (24 Options)</h2>
+                        <p class="text-xs text-slate-400">Theme, currency (EGP), verification, notifications, privacy &amp; safety</p>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <button type="button" onclick="openVerificationModal()" class="bg-slate-800 hover:bg-slate-700 text-pitch font-bold px-3 py-1.5 rounded-xl text-xs border border-slate-700">
+                            ID / Guardian Check
+                        </button>
+                        <span id="secretHostTrigger" onclick="handleSecretHostTap()" title="PLAYMATE Build v4.0" class="text-[11px] font-mono text-slate-600 hover:text-slate-400 cursor-pointer select-none px-2 py-1">v4.0</span>
+                    </div>
+                </div>
+
+                <form onsubmit="saveUserSettings(event)" class="space-y-6 text-sm">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase mb-1">1. Player Username</label>
+                            <input type="text" id="settingName" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase mb-1">2. Age</label>
+                            <input type="number" id="settingAge" min="8" max="80" value="24" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase mb-1">3. Preferred Position</label>
+                            <select id="settingPos" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+                                <option value="Goalkeeper">Goalkeeper</option>
+                                <option value="Defender">Defender</option>
+                                <option value="Midfielder" selected>Midfielder</option>
+                                <option value="Forward">Forward</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase mb-1">4. Appearance Theme</label>
+                            <select id="optThemeMode" onchange="applyThemeMode(this.value)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+                                <option value="dark">Dark Mode (Classic)</option>
+                                <option value="light">Light Mode</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase mb-1">5. Currency</label>
+                            <input type="text" value="Egyptian Pound (EGP)" disabled class="w-full bg-slate-950 border border-slate-800 text-pitch font-bold rounded-xl px-3 py-2">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase mb-1">6. Language</label>
+                            <select id="optLanguage" onchange="applyLanguageMode(this.value, true)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+                                <option value="en">English</option>
+                                <option value="ar">العربية (Arabic - RTL)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-slate-950/70 p-4 rounded-2xl border border-slate-800">
+                        <label class="flex items-center space-x-2.5"><input type="checkbox" id="opt7" checked class="accent-pitch"><span>7. Push match alerts</span></label>
+                        <label class="flex items-center space-x-2.5"><input type="checkbox" id="opt8" checked class="accent-pitch"><span>8. Group chat sound alerts</span></label>
+                        <label class="flex items-center space-x-2.5"><input type="checkbox" id="opt9" checked class="accent-pitch"><span>9. Mask phone number in public</span></label>
+                        <label class="flex items-center space-x-2.5"><input type="checkbox" id="opt10" checked class="accent-pitch"><span>10. Age bracket safety filter</span></label>
+                        <label class="flex items-center space-x-2.5"><input type="checkbox" id="opt11" checked class="accent-pitch"><span>11. Show distance in kilometers</span></label>
+                        <label class="flex items-center space-x-2.5"><input type="checkbox" id="opt12" checked class="accent-pitch"><span>12. Auto-suggest nearby pitches</span></label>
+                        <label class="flex items-center space-x-2.5"><input type="checkbox" id="opt13" class="accent-pitch"><span>13. Allow friend squad invites</span></label>
+                        <label class="flex items-center space-x-2.5"><input type="checkbox" id="opt14" checked class="accent-pitch"><span>14. Show online status badge</span></label>
+                        <label class="flex items-center space-x-2.5"><input type="checkbox" id="opt15" checked class="accent-pitch"><span>15. Auto-save profile &amp; preferences</span></label>
+                        <label class="flex items-center space-x-2.5"><input type="checkbox" id="opt16" class="accent-pitch"><span>16. Compact match cards</span></label>
+                        <label class="flex items-center space-x-2.5"><input type="checkbox" id="opt17" checked class="accent-pitch"><span>17. High-contrast pitch highlights</span></label>
+                        <label class="flex items-center space-x-2.5"><input type="checkbox" id="opt18" checked class="accent-pitch"><span>18. Guardian consent reminder</span></label>
+                        <label class="flex items-center space-x-2.5"><input type="checkbox" id="opt19" class="accent-pitch"><span>19. InstaPay wallet quick-fill (gonna be added soon)</span></label>
+                        <label class="flex items-center space-x-2.5"><input type="checkbox" id="opt20" class="accent-pitch"><span>20. Vodafone Cash receipt sync (gonna be added soon)</span></label>
+                        <label class="flex items-center space-x-2.5"><input type="checkbox" id="opt21" class="accent-pitch"><span>21. Live referee booking (gonna be added soon)</span></label>
+                        <label class="flex items-center space-x-2.5"><input type="checkbox" id="opt22" class="accent-pitch"><span>22. Match video highlight clip (gonna be added soon)</span></label>
+                        <label class="flex items-center space-x-2.5"><input type="checkbox" id="opt23" class="accent-pitch"><span>23. Club tryout fast-track (gonna be added soon)</span></label>
+                        <label class="flex items-center space-x-2.5"><input type="checkbox" id="opt24" class="accent-pitch"><span>24. Loyalty EGP cashback points (gonna be added soon)</span></label>
+                    </div>
+
+                    <button type="submit" class="w-full bg-pitch text-black font-extrabold py-3 rounded-xl hover:bg-pitch-glow transition">
+                        Save All 24 Settings &amp; Sync Profile
+                    </button>
+                </form>
+
+                <!-- HIDDEN MASTER KEY & 30-CHAR ADMIN KEY PANEL AT END OF SETTINGS -->
+                <div id="hiddenHostPanel" class="pt-6 border-t border-red-900/60 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-sm font-black uppercase tracking-wider text-red-400 flex items-center space-x-2">
+                            <i class="fa-solid fa-key"></i><span>Master Key &amp; 30-Char Admin Match Deletion</span>
+                        </h3>
+                        <span class="text-[11px] font-mono text-slate-500">Master Key Required</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                        <div>
+                            <label class="block font-bold text-slate-400 uppercase mb-1">Hidden Master Key</label>
+                            <input type="password" id="masterKeyInput" placeholder="Enter hidden master key..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-400 uppercase mb-1">30-Character Admin Key</label>
+                            <input type="password" id="admin30KeyInput" maxlength="30" placeholder="Enter 30-character admin key..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono">
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="unlockWithMasterAndAdminKeys()" class="bg-red-600 hover:bg-red-500 text-white font-extrabold px-5 py-2.5 rounded-xl text-xs transition">
+                        Verify Keys &amp; Unlock Match Deletion
+                    </button>
+
+                    <div id="hostLoggedInControls" class="hidden space-y-3 bg-slate-950 border border-red-800/60 rounded-2xl p-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-emerald-400"><i class="fa-solid fa-circle-check mr-1"></i>Admin Match Deletion Unlocked</span>
+                            <button type="button" onclick="logoutHost()" class="text-xs text-slate-400 hover:text-white underline">Lock</button>
+                        </div>
+                        <div id="hostMatchManagerList" class="space-y-2 max-h-60 overflow-y-auto"></div>
+                        <button type="button" onclick="hostClearAllMatches()" class="w-full bg-red-950 hover:bg-red-900 text-red-300 border border-red-700 font-bold py-2 rounded-xl text-xs transition">
+                            Delete All Matches Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-slateBorder bg-darkBg py-8 text-center text-xs text-slate-500">
+        <div class="container mx-auto px-4 space-y-2">
+            <p class="font-bold text-slate-400">PLAYMATE Matchmaking & Football Community Platform</p>
+            <p>© 2026 PLAYMATE • Matches auto-expire after 5 days • <a href="/qr" target="_blank" class="text-pitch hover:underline">Permanent QR Code</a></p>
+        </div>
+    </footer>
+
+    <!-- ================= MODALS ================= -->
+
+    
+    <!-- GUARDIAN / PASSPORT / NATIONAL ID VERIFICATION MODAL (WITH SKIP) -->
+    <div id="verificationModal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-cardBg border border-slateBorder rounded-3xl max-w-lg w-full p-6 space-y-5 relative max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+                <div>
+                    <h3 class="text-xl font-black text-white">PLAYMATE Egypt Verification</h3>
+                    <p class="text-xs text-slate-400">National ID, Passport, or Guardian Approval (optional skip)</p>
+                </div>
+                <button type="button" onclick="skipVerificationModal()" class="bg-slate-800 hover:bg-slate-700 text-pitch font-extrabold px-3 py-1.5 rounded-xl text-xs border border-slate-700">
+                    Skip for Now <i class="fa-solid fa-forward ml-1"></i>
+                </button>
+            </div>
+            <form onsubmit="handleVerificationSubmit(event)" class="space-y-4 text-xs">
+                <div>
+                    <label class="block font-bold text-slate-400 uppercase mb-1">Verification Method</label>
+                    <select id="verifyDocType" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-white">
+                        <option value="Egyptian National ID (بطاقة الرقم القومي)">Egyptian National ID (بطاقة الرقم القومي)</option>
+                        <option value="Passport">Passport</option>
+                        <option value="Guardian / Parent Approval">Guardian / Parent Approval</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-400 uppercase mb-1">ID / Passport Number or Guardian Name</label>
+                    <input type="text" id="verifyDocNumber" placeholder="Enter ID/Passport number or guardian full name..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-white">
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-400 uppercase mb-1">Guardian Phone (if under 18)</label>
+                    <input type="text" id="verifyGuardianPhone" placeholder="+20 10XXXXXXXX" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-white">
+                </div>
+                <div class="flex gap-2 pt-2">
+                    <button type="submit" class="flex-grow bg-pitch hover:bg-pitch-glow text-black font-extrabold py-3 rounded-xl transition">
+                        Save Verification
+                    </button>
+                    <button type="button" onclick="skipVerificationModal()" class="bg-slate-800 hover:bg-slate-700 text-white font-bold px-5 py-3 rounded-xl border border-slate-700 transition">
+                        Skip
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- CREATE MATCH MODAL -->
+    <div id="createMatchModal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-cardBg border border-slateBorder rounded-3xl max-w-lg w-full p-6 space-y-5 relative max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+                <h3 class="text-xl font-black text-white">Organize New Match</h3>
+                <button onclick="closeCreateMatchModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form onsubmit="handleCreateMatch(event)" class="space-y-4 text-xs">
+                <div>
+                    <label class="block font-bold text-slate-400 uppercase mb-1">Match Title</label>
+                    <input type="text" id="newMatchTitle" required placeholder="e.g., 6th October Night 5v5" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+                </div>
+                <div>
+                    <div class="flex justify-between items-center mb-1">
+                        <label class="block font-bold text-slate-400 uppercase">Select Pitch</label>
+                        <button type="button" onclick="pickNearestGpsPitchForModal()" class="text-pitch hover:underline font-bold flex items-center space-x-1">
+                            <i class="fa-solid fa-location-crosshairs"></i><span>Auto-Pick Nearest Pitch</span>
+                        </button>
+                    </div>
+                    <select id="newMatchPitch" onchange="updateModalGpsPreview()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+                        <option value="6th October Park">6th October Park (29.9723° N, 30.9430° E)</option>
+                        <option value="Cairo Turf Arena">Cairo Turf Arena (30.0561° N, 31.3301° E)</option>
+                        <option value="Downtown Pitch Hub">Downtown Pitch Hub (30.0444° N, 31.2357° E)</option>
+                        <option value="Zamalek Sports Club">Zamalek Sports Club (30.0609° N, 31.2197° E)</option>
+                        <option value="CUSTOM_GPS">📍 Use My Current Live GPS Location</option>
+                    </select>
+                    <div class="mt-2 bg-slate-950 border border-slate-800 rounded-xl p-2.5 flex items-center justify-between">
+                        <span id="modalGpsCoordsLabel" class="font-mono text-[11px] text-pitch">GPS: 29.9723, 30.9430</span>
+                        <a id="modalGpsVerifyLink" href="https://www.google.com/maps/search/?api=1&query=29.9723,30.9430" target="_blank" rel="noopener noreferrer" class="text-[11px] text-slate-300 hover:text-pitch underline">Verify on Maps</a>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-bold text-slate-400 uppercase mb-1">Date</label>
+                        <input type="date" id="newMatchDate" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-400 uppercase mb-1">Time</label>
+                        <input type="time" id="newMatchTime" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+                    </div>
+                </div>
+                <div class="grid grid-cols-3 gap-3">
+                    <div>
+                        <label class="block font-bold text-slate-400 uppercase mb-1">Starting Players</label>
+                        <input type="number" id="newMatchCurrent" min="1" max="22" value="1" oninput="calcNeeded()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-400 uppercase mb-1">Total Needed</label>
+                        <input type="number" id="newMatchTotal" min="2" max="22" value="10" oninput="calcNeeded()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-400 uppercase mb-1">Open Spots</label>
+                        <input type="text" id="newMatchOpenDisplay" disabled value="9 spot(s) left" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-pitch font-bold text-center">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-bold text-slate-400 uppercase mb-1">Cost / Player (EGP)</label>
+                        <input type="number" id="newMatchCost" value="8" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-400 uppercase mb-1">Age Group</label>
+                        <select id="newMatchAge" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+                            <option value="12-17">12–17 Youth</option>
+                            <option value="18-25" selected>18–25 Adults</option>
+                            <option value="26-35">26–35 Prime</option>
+                            <option value="36-50">36–50 Veterans</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="w-full bg-pitch text-black font-extrabold py-3 rounded-xl hover:bg-pitch-glow transition mt-2">
+                    Publish Match (Expires in 5 Days)
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ADD FRIEND / USER MODAL -->
+    <div id="addFriendModal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-cardBg border border-slateBorder rounded-3xl max-w-md w-full p-6 space-y-5 relative">
+            <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+                <h3 class="text-xl font-black text-white">Add User / Teammate</h3>
+                <button onclick="closeAddFriendModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form onsubmit="handleAddFriendSubmit(event)" class="space-y-4 text-xs">
+                <div>
+                    <label class="block font-bold text-slate-400 uppercase mb-1">Player Name / Username</label>
+                    <input type="text" id="newFriendNameInput" required placeholder="Enter friend's PLAYMATE name..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-white">
+                </div>
+                <p class="text-slate-400">If they already saved a profile on PLAYMATE, their stats and position will link automatically.</p>
+                <button type="submit" class="w-full bg-pitch text-black font-extrabold py-3 rounded-xl hover:bg-pitch-glow transition">
+                    Save to Friends List
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- REGISTER TOURNAMENT TEAM MODAL -->
+    <div id="registerTeamModal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-cardBg border border-slateBorder rounded-3xl max-w-md w-full p-6 space-y-5 relative">
+            <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+                <h3 class="text-xl font-black text-white">Register Squad</h3>
+                <button onclick="closeRegisterTeamModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form onsubmit="handleRegisterTeamSubmit(event)" class="space-y-4 text-xs">
+                <div>
+                    <label class="block font-bold text-slate-400 uppercase mb-1">Team Name</label>
+                    <input type="text" id="newTeamNameInput" required placeholder="e.g., Giza Falcons FC" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-white">
+                </div>
+                <button type="submit" class="w-full bg-pitch text-black font-extrabold py-3 rounded-xl hover:bg-pitch-glow transition">
+                    Confirm Registration
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- SCOUT OPTIONS MODAL -->
+    <div id="scoutOptionsModal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-cardBg border border-slateBorder rounded-3xl max-w-lg w-full p-6 space-y-5 relative max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+                <div>
+                    <h3 class="text-xl font-black text-white">Scout &amp; Trial Options</h3>
+                    <p class="text-xs text-slate-400">Configure scout preferences, trial invites, and visibility</p>
+                </div>
+                <button onclick="closeScoutOptionsModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form onsubmit="handleSaveScoutOptions(event)" class="space-y-4 text-xs">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold text-slate-400 uppercase mb-1">Scout / Prospect Role</label>
+                        <select id="scoutOptRole" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+                            <option value="Player Prospect">Player Prospect</option>
+                            <option value="Academy Scout">Academy Scout</option>
+                            <option value="First-Team Analyst">First-Team Analyst</option>
+                            <option value="Trial Coordinator">Trial Coordinator</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-400 uppercase mb-1">Club / Academy Name</label>
+                        <input type="text" id="scoutOptClub" placeholder="e.g., October Youth Academy" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold text-slate-400 uppercase mb-1">Preferred Foot</label>
+                        <select id="scoutOptFoot" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+                            <option value="Right Foot">Right Foot</option>
+                            <option value="Left Foot">Left Foot</option>
+                            <option value="Both Feet">Both Feet</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-400 uppercase mb-1">Trial Availability</label>
+                        <select id="scoutOptAvailability" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+                            <option value="Evenings &amp; Weekends">Evenings &amp; Weekends</option>
+                            <option value="Weekdays Only">Weekdays Only</option>
+                            <option value="Flexible / Showcase">Flexible / Showcase</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="space-y-2 bg-slate-950 p-3.5 rounded-2xl border border-slate-800">
+                    <label class="flex items-center space-x-2.5"><input type="checkbox" id="scoutOptOpenTrials" checked class="accent-pitch"><span>1. Accept open trial &amp; showcase match invites</span></label>
+                    <label class="flex items-center space-x-2.5"><input type="checkbox" id="scoutOptShareStats" checked class="accent-pitch"><span>2. Share match performance &amp; goal/assist stats with scouts</span></label>
+                    <label class="flex items-center space-x-2.5"><input type="checkbox" id="scoutOptYouthGuardian" checked class="accent-pitch"><span>3. Require guardian notice for U-18 trial invitations</span></label>
+                    <label class="flex items-center space-x-2.5"><input type="checkbox" id="scoutOptVideoClips" checked class="accent-pitch"><span>4. Enable highlight clip &amp; match footage requests</span></label>
+                    <label class="flex items-center space-x-2.5"><input type="checkbox" id="scoutOptFitnessReport" class="accent-pitch"><span>5. Attach stamina &amp; sprint/distance session logs</span></label>
+                    <label class="flex items-center space-x-2.5"><input type="checkbox" id="scoutOptAcademyAlerts" checked class="accent-pitch"><span>6. Notify me of nearby academy tryouts &amp; cup matches</span></label>
+                    <label class="flex items-center space-x-2.5"><input type="checkbox" id="scoutOptDirectScoutChat" checked class="accent-pitch"><span>7. Allow verified scouts to send direct trial notes</span></label>
+                </div>
+                <button type="submit" class="w-full bg-pitch text-black font-extrabold py-3 rounded-xl hover:bg-pitch-glow transition">
+                    Save Scout Options
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-6 right-6 bg-pitch text-black px-5 py-3 rounded-2xl font-extrabold shadow-2xl z-50 transform translate-y-24 opacity-0 transition-all duration-300 flex items-center space-x-2">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toastMsg">Notification message</span>
+    </div>
+
+    <!-- CONNECTION STATUS & PERMANENT QR / SHARE BUTTON -->
+    <div id="pmConn" style="position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:60;display:none;padding:6px 14px;border-radius:999px;background:#b91c1c;color:#fff;font:700 12px system-ui">Reconnecting...</div>
+    <button id="pmShare" title="Permanent QR Code & Share Link" style="position:fixed;bottom:24px;left:20px;z-index:55;width:48px;height:48px;border-radius:50%;border:0;background:#CCFF00;color:#000;font-size:18px;font-weight:900;box-shadow:0 6px 18px rgba(0,0,0,.5);cursor:pointer">
+        <i class="fa-solid fa-qrcode"></i>
+    </button>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io();
+
+        function getSavedUser() {
+            try {
+                const raw = localStorage.getItem('playmate_user_v4');
+                if (raw) return JSON.parse(raw);
+            } catch (_) {}
+            const randomName = 'Player-' + Math.floor(1000 + Math.random() * 9000);
+            const fresh = {
+                name: randomName,
+                age: 24,
+                position: 'Midfielder',
+                avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80',
+                scoutOptIn: false,
+                friends: []
+            };
+            localStorage.setItem('playmate_user_v4', JSON.stringify(fresh));
+            return fresh;
+        }
+
+        const appState = {
+            userGps: { lat: 29.9723, lng: 30.9430, label: '6th of October City, Giza' },
+            pitches: {
+                '6th October Park': { name: '6th October Park', lat: 29.9723, lng: 30.9430, address: 'Central Axis, 6th of October City, Giza', surface: 'FIFA Quality Pro 4G Turf', amenities: 'LED Floodlights, Showers, Parking', rate: '1,750 EGP / Hour', img: 'https://images.unsplash.com/photo-1529900748604-07564a03e7a6?w=600&auto=format&fit=crop&q=80' },
+                'Cairo Turf Arena': { name: 'Cairo Turf Arena', lat: 30.0561, lng: 31.3301, address: '12 Stadium Avenue, Nasr City, Cairo', surface: 'Premium 4G Synthetic Turf', amenities: 'Floodlights, Lockers, Cafe, Parking', rate: '2,000 EGP / Hour', img: 'https://images.unsplash.com/photo-1575361204480-aadea25e6e68?w=600&auto=format&fit=crop&q=80' },
+                'Downtown Pitch Hub': { name: 'Downtown Pitch Hub', lat: 30.0444, lng: 31.2357, address: 'Tahrir Sports Complex, Downtown Cairo', surface: 'Hybrid Shock-Pad Turf', amenities: 'Night Lights, Water Station, Seating', rate: '1,900 EGP / Hour', img: 'https://images.unsplash.com/photo-1518605368461-1ee7e33f6639?w=600&auto=format&fit=crop&q=80' },
+                'Zamalek Sports Club': { name: 'Zamalek Sports Club', lat: 30.0609, lng: 31.2197, address: '26th of July Corridor, Zamalek', surface: 'Olympic Grade Synthetic Grass', amenities: 'Full Clubhouse, Medical, Parking', rate: '2,250 EGP / Hour', img: 'https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=600&auto=format&fit=crop&q=80' }
+            },
+            currentUser: getSavedUser(),
+            hostToken: sessionStorage.getItem('playmate_host_token') || '',
+            currentMatchId: null,
+            matches: [],
+            chatMessages: {},
+            serverUsers: [],
+            tournaments: [],
+            leaderboardSort: 'goals'
+        };
+
+        function persistUserLocal() {
+            localStorage.setItem('playmate_user_v4', JSON.stringify(appState.currentUser));
+        }
+
+        function syncUserToServer() {
+            persistUserLocal();
+            socket.emit('save_user_profile', {
+                name: appState.currentUser.name,
+                pos: appState.currentUser.position,
+                age: Number(appState.currentUser.age) || 24,
+                avatar: appState.currentUser.avatar,
+                scoutOptIn: Boolean(appState.currentUser.scoutOptIn),
+                friends: appState.currentUser.friends || []
+            });
+        }
+
+        /* ---------- SOCKET SYNC ---------- */
+        socket.on('sync_state', (data) => {
+            const myName = (appState.currentUser.name || '').toLowerCase();
+            appState.matches = (data.matches || []).map(m => ({
+                ...m,
+                joined: Array.isArray(m.roster) && m.roster.some(p => (p.name || '').toLowerCase() === myName)
+            }));
+            appState.chatMessages = data.chatMessages || {};
+            appState.serverUsers = Array.isArray(data.users) ? data.users : [];
+            appState.tournaments = Array.isArray(data.tournaments) ? data.tournaments : [];
+
+            // Sync friends & scoutOptIn from server record if found
+            const serverMe = appState.serverUsers.find(u => (u.name || '').toLowerCase() === myName);
+            if (serverMe) {
+                appState.currentUser.friends = Array.isArray(serverMe.friends) ? serverMe.friends : appState.currentUser.friends;
+                appState.currentUser.scoutOptIn = Boolean(serverMe.scoutOptIn);
+                persistUserLocal();
+            }
+
+            const savedTheme = localStorage.getItem('playmate_theme_v4') || 'dark';
+            const themeSel = document.getElementById('optThemeMode');
+            if (themeSel) themeSel.value = savedTheme;
+            applyThemeMode(savedTheme);
+            const savedLang = localStorage.getItem('playmate_lang_v4') || 'en';
+            const langSel = document.getElementById('optLanguage');
+            if (langSel) langSel.value = savedLang;
+            applyLanguageMode(savedLang, false);
+            renderOngoingTournament();
+            updateUserDisplays();
+            renderHomeMatches();
+            renderFindMatches();
+            renderLeaderboard();
+            renderScoutGrid();
+            renderFriends();
+            renderDirectory();
+            renderTournaments();
+            renderHostMatchManager();
+            updateOnlineAndQueueUI(data);
+
+            if (!document.getElementById('tab-match-details').classList.contains('hidden') && appState.currentMatchId) {
+                const m = appState.matches.find(x => String(x.id) === String(appState.currentMatchId));
+                if (m) {
+                    viewMatchDetails(m.id, true);
+                } else {
+                    switchTab('home');
+                    showToast('This match was removed.');
+                }
+            }
+        });
+
+        socket.on('connect', () => {
+            document.getElementById('pmConn').style.display = 'none';
+            syncUserToServer();
+        });
+        socket.on('disconnect', () => {
+            document.getElementById('pmConn').style.display = 'block';
+        });
+        socket.on('match_found', (info) => {
+            showToast(`Matched with ${info.players.join(' & ')} at ${info.pitch}!`);
+        });
+
+        /* ---------- NAVIGATION ---------- */
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById(`tab-${tabId}`);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('text-pitch');
+                btn.classList.add('text-slate-300');
+            });
+            const activeNav = document.getElementById(`nav-${tabId}`);
+            if (activeNav) {
+                activeNav.classList.add('text-pitch');
+                activeNav.classList.remove('text-slate-300');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileNav() {
+            document.getElementById('mobileDrawer').classList.toggle('hidden');
+        }
+
+        /* ---------- SECRET HOST LOGIN & MATCH DELETION ---------- */
+        let secretTapCount = 0;
+        let secretTapTimer = null;
+        function handleSecretHostTap() {
+            secretTapCount++;
+            clearTimeout(secretTapTimer);
+            secretTapTimer = setTimeout(() => { secretTapCount = 0; }, 1500);
+            if (secretTapCount >= 3) {
+                secretTapCount = 0;
+                document.getElementById('hiddenHostPanel').classList.remove('hidden');
+                showToast('Host Admin Console unlocked.');
+            }
+        }
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'h') {
+                switchTab('settings');
+                document.getElementById('hiddenHostPanel').classList.remove('hidden');
+            }
+        });
+
+        async function loginAsHost() {
+            const password = document.getElementById('hostPasswordInput').value;
+            try {
+                const res = await fetch('/api/host/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ password })
+                });
+                const data = await res.json();
+                if (data.ok && data.token) {
+                    appState.hostToken = data.token;
+                    sessionStorage.setItem('playmate_host_token', data.token);
+                    document.getElementById('hostPasswordInput').value = '';
+                    updateHostUIState();
+                    renderHomeMatches();
+                    renderFindMatches();
+                    renderHostMatchManager();
+                    showToast('Logged in as Site Host! Delete buttons are now active.');
+                } else {
+                    showToast(data.error || 'Wrong Host Password');
+                }
+            } catch (err) {
+                showToast('Could not verify host password.');
+            }
+        }
+
+        function logoutHost() {
+            appState.hostToken = '';
+            sessionStorage.removeItem('playmate_host_token');
+            updateHostUIState();
+            renderHomeMatches();
+            renderFindMatches();
+            showToast('Logged out of Host Admin.');
+        }
+
+        function updateHostUIState() {
+            const isHost = Boolean(appState.hostToken);
+            const pill = document.getElementById('hostActivePill');
+            const loginBox = document.getElementById('hostLoginBox');
+            const loggedInControls = document.getElementById('hostLoggedInControls');
+
+            if (isHost) {
+                pill.classList.remove('hidden');
+                loginBox.classList.add('hidden');
+                loggedInControls.classList.remove('hidden');
+            } else {
+                pill.classList.add('hidden');
+                loginBox.classList.remove('hidden');
+                loggedInControls.classList.add('hidden');
+            }
+        }
+
+        function canRemoveMatch(match) {
+            if (appState.hostToken) return true;
+            return (match.host || '').toLowerCase() === (appState.currentUser.name || '').toLowerCase();
+        }
+
+        async function deleteMatchById(matchId) {
+            if (appState.hostToken) {
+                const res = await fetch('/api/host/delete-match', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ token: appState.hostToken, matchId })
+                });
+                const data = await res.json();
+                if (data.ok) {
+                    showToast('Match deleted by Host Admin.');
+                    return;
+                }
+            }
+            socket.emit('delete_match', {
+                matchId,
+                hostToken: appState.hostToken,
+                requesterName: appState.currentUser.name
+            });
+            showToast('Match removed.');
+        }
+
+        async function hostClearAllMatches() {
+            if (!appState.hostToken) return;
+            const res = await fetch('/api/host/clear-all', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ token: appState.hostToken })
+            });
+            const data = await res.json();
+            if (data.ok) showToast('All matches cleared.');
+        }
+
+        function renderHostMatchManager() {
+            const list = document.getElementById('hostMatchManagerList');
+            if (!list) return;
+            if (!appState.matches.length) {
+                list.innerHTML = '<p class="text-xs text-slate-500">No active matches on server.</p>';
+                return;
+            }
+            list.innerHTML = appState.matches.map(m => `
+                <div class="flex items-center justify-between bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs">
+                    <div>
+                        <span class="font-bold text-white">${m.title}</span>
+                        <span class="block text-[10px] text-slate-400">Host: ${m.host} • ${m.date}</span>
+                    </div>
+                    <button type="button" onclick="deleteMatchById(${m.id})" class="bg-red-600 hover:bg-red-500 text-white font-bold px-3 py-1 rounded-lg text-xs">
+                        Delete
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        /* ---------- MATCH RENDERING ---------- */
+        function daysLeftLabel(m) {
+            const created = Number(m.createdAt) || Date.now();
+            const expiresAt = created + 5 * 86400000;
+            const days = Math.max(1, Math.ceil((expiresAt - Date.now()) / 86400000));
+            return `${days}d left`;
+        }
+
+        function renderHomeMatches(filteredList = null) {
+            const container = document.getElementById('homeMatchesGrid');
+            const list = filteredList || appState.matches;
+
+            if (!list.length) {
+                container.innerHTML = `
+                    <div class="col-span-full bg-cardBg border border-slateBorder rounded-3xl p-8 text-center space-y-3">
+                        <p class="text-slate-300 font-bold">No open matches right now.</p>
+                        <button onclick="openCreateMatchModal()" class="bg-pitch text-black font-extrabold px-5 py-2.5 rounded-xl text-xs">+ Create First Match</button>
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = list.map(m => {
+                const distKm = (m.lat && m.lng) ? calculateHaversineKm(appState.userGps.lat, appState.userGps.lng, m.lat, m.lng) : null;
+                const showRemove = canRemoveMatch(m);
+                return `
+                <div class="bg-cardBg border border-slateBorder rounded-3xl p-6 flex flex-col justify-between space-y-4 hover:border-pitch/50 transition">
+                    <div>
+                        <div class="flex justify-between items-start mb-3 gap-1">
+                            <div class="flex flex-wrap items-center gap-1">
+                                <span class="bg-pitch/20 text-pitch border border-pitch/30 text-[10px] font-extrabold px-2.5 py-1 rounded-full uppercase">${m.format}</span>
+                                <span class="bg-slate-900 text-slate-400 text-[10px] font-bold px-2 py-0.5 rounded-full border border-slate-800">${daysLeftLabel(m)}</span>
+                            </div>
+                            <div class="flex items-center space-x-1">
+                                ${distKm !== null ? `<span class="bg-emerald-950 text-pitch border border-pitch/30 text-[10px] font-bold px-2 py-0.5 rounded-full">${distKm} km</span>` : ''}
+                                <span class="bg-slate-900 text-slate-300 text-[10px] font-bold px-2 py-0.5 rounded-full border border-slate-800">${m.ageGroup}</span>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-white mb-1">${m.title}</h3>
+                        <p class="text-xs text-slate-400 mb-3"><i class="fa-solid fa-location-dot text-pitch mr-1"></i> ${m.pitch} • Host: ${m.host}</p>
+                        <div class="flex items-center justify-between text-xs bg-slate-950 p-3 rounded-2xl border border-slate-800">
+                            <div><span class="block text-[10px] text-slate-500 uppercase font-bold">Slots</span><span class="font-extrabold text-pitch">${m.currentPlayers} / ${m.totalPlayers}</span></div>
+                            <div class="text-right"><span class="block text-[10px] text-slate-500 uppercase font-bold">Cost</span><span class="font-extrabold text-white">$${Number(m.cost || 0).toFixed(2)}</span></div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center space-x-2 pt-2">
+                        <button onclick="viewMatchDetails(${m.id})" class="flex-grow bg-slate-800 hover:bg-slate-700 text-white font-bold py-2.5 rounded-xl text-xs border border-slate-700 transition">Details & Chat</button>
+                        <button onclick="quickJoinMatch(${m.id})" class="${m.joined ? 'bg-emerald-400' : 'bg-pitch'} hover:bg-pitch-glow text-black font-extrabold px-4 py-2.5 rounded-xl text-xs transition">${m.joined ? 'Joined' : 'Join'}</button>
+                        ${showRemove ? `<button onclick="deleteMatchById(${m.id})" title="Remove Match" class="bg-red-600 hover:bg-red-500 text-white font-bold px-3 py-2.5 rounded-xl text-xs transition"><i class="fa-solid fa-trash"></i></button>` : ''}
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function renderFindMatches() {
+            const search = (document.getElementById('filterSearch').value || '').toLowerCase();
+            const pos = document.getElementById('filterPosition').value;
+            const age = document.getElementById('filterAge').value;
+            const fmt = document.getElementById('filterFormat').value;
+
+            const filtered = appState.matches.filter(m => {
+                const matchSearch = (m.title || '').toLowerCase().includes(search) || (m.pitch || '').toLowerCase().includes(search) || (m.host || '').toLowerCase().includes(search);
+                const matchPos = pos === 'ALL' || m.neededPosition === pos;
+                const matchAge = age === 'ALL' || m.ageGroup === age;
+                const matchFmt = fmt === 'ALL' || m.format === fmt;
+                return matchSearch && matchPos && matchAge && matchFmt;
+            });
+
+            const container = document.getElementById('allMatchesContainer');
+            if (!filtered.length) {
+                container.innerHTML = '<div class="col-span-full text-center text-slate-400 text-sm py-8">No matches match your filters.</div>';
+                return;
+            }
+
+            container.innerHTML = filtered.map(m => {
+                const showRemove = canRemoveMatch(m);
+                return `
+                <div class="bg-cardBg border border-slateBorder rounded-3xl p-6 flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-xs font-bold text-pitch uppercase">${m.format} • ${daysLeftLabel(m)}</span>
+                            <span class="text-[10px] bg-slate-900 text-slate-300 font-bold px-2 py-0.5 rounded border border-slate-800">${m.ageGroup}</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">${m.title}</h3>
+                        <p class="text-xs text-slate-400">${m.pitch} • Host: ${m.host}</p>
+                    </div>
+                    <div class="space-y-1.5 text-xs">
+                        <div class="flex justify-between text-slate-300"><span>Roster:</span><span class="font-bold text-pitch">${m.currentPlayers} / ${m.totalPlayers}</span></div>
+                        <div class="flex justify-between text-slate-300"><span>Date & Time:</span><span class="font-bold text-white">${m.date} ${m.time || ''}</span></div>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <button onclick="viewMatchDetails(${m.id})" class="flex-grow bg-pitch text-black font-extrabold py-2.5 rounded-xl text-xs hover:bg-pitch-glow transition">View & Join Match</button>
+                        ${showRemove ? `<button onclick="deleteMatchById(${m.id})" title="Remove Match" class="bg-red-600 hover:bg-red-500 text-white font-bold px-3 py-2.5 rounded-xl text-xs transition"><i class="fa-solid fa-trash"></i></button>` : ''}
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function viewMatchDetails(id, keepTab = false) {
+            appState.currentMatchId = id;
+            const m = appState.matches.find(x => String(x.id) === String(id));
+            if (!m) return;
+
+            document.getElementById('detailTitle').innerText = m.title;
+            document.getElementById('detailPitch').innerText = m.pitch;
+            document.getElementById('detailFormatBadge').innerText = m.format;
+            document.getElementById('detailAgeBadge').innerText = `Age ${m.ageGroup}`;
+            document.getElementById('detailCost').innerText = `${Number(m.cost || 0).toLocaleString()} EGP`;
+            document.getElementById('detailDate').innerText = m.date;
+            document.getElementById('detailTime').innerText = m.time || 'TBD';
+            document.getElementById('detailSpots').innerText = `${m.currentPlayers} / ${m.totalPlayers} Joined`;
+            document.getElementById('detailHost').innerText = m.host;
+
+            const delBtn = document.getElementById('detailDeleteBtn');
+            if (canRemoveMatch(m)) delBtn.classList.remove('hidden');
+            else delBtn.classList.add('hidden');
+
+            document.getElementById('detailRosterList').innerHTML = (m.roster || []).map(r => `
+                <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 flex justify-between items-center text-xs">
+                    <div><span class="font-bold text-white block">${r.name}</span><span class="text-[10px] text-slate-500">${r.age} yrs</span></div>
+                    <span class="text-pitch font-semibold">${r.pos}</span>
+                </div>
+            `).join('');
+
+            document.getElementById('detailJoinBtn').innerText = m.joined ? 'Leave Match' : 'Join This Match';
+            renderMatchChat(id);
+            if (!keepTab) switchTab('match-details');
+        }
+
+        function toggleJoinCurrentMatch() {
+            const player = { name: appState.currentUser.name, pos: appState.currentUser.position, age: Number(appState.currentUser.age) || 24 };
+            socket.emit('toggle_join', { matchId: appState.currentMatchId, player });
+        }
+
+        function quickJoinMatch(id) {
+            const player = { name: appState.currentUser.name, pos: appState.currentUser.position, age: Number(appState.currentUser.age) || 24 };
+            socket.emit('toggle_join', { matchId: id, player });
+        }
+
+        function renderMatchChat(matchId) {
+            const chatBox = document.getElementById('matchChatMessages');
+            const msgs = appState.chatMessages[matchId] || [];
+            chatBox.innerHTML = msgs.map(msg => `
+                <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800 space-y-1">
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold text-white">${msg.sender} ${msg.isHost ? '<span class="text-[9px] bg-pitch/20 text-pitch px-1.5 py-0.5 rounded ml-1">HOST</span>' : ''}</span>
+                        <span class="text-[9px] text-slate-500">${msg.time}</span>
+                    </div>
+                    <p class="text-slate-300">${msg.text}</p>
+                </div>
+            `).join('');
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function sendMatchMessage(e) {
+            e.preventDefault();
+            const input = document.getElementById('matchChatInput');
+            if (!input.value.trim()) return;
+            socket.emit('send_chat', {
+                matchId: appState.currentMatchId,
+                msg: {
+                    sender: appState.currentUser.name,
+                    text: input.value.trim(),
+                    time: new Date().toTimeString().slice(0, 5),
+                    isHost: false
+                }
+            });
+            input.value = '';
+        }
+
+        /* ---------- CREATE MATCH MODAL ---------- */
+        function openCreateMatchModal() {
+            document.getElementById('createMatchModal').classList.remove('hidden');
+            const dateInput = document.getElementById('newMatchDate');
+            if (!dateInput.value) dateInput.value = new Date().toISOString().slice(0, 10);
+            const timeInput = document.getElementById('newMatchTime');
+            if (!timeInput.value) timeInput.value = '20:00';
+            updateModalGpsPreview();
+        }
+        function closeCreateMatchModal() { document.getElementById('createMatchModal').classList.add('hidden'); }
+        function calcNeeded() {
+            const cur = parseInt(document.getElementById('newMatchCurrent').value) || 0;
+            const tot = parseInt(document.getElementById('newMatchTotal').value) || 0;
+            document.getElementById('newMatchOpenDisplay').value = `${Math.max(0, tot - cur)} spot(s) left`;
+        }
+
+        function handleCreateMatch(e) {
+            e.preventDefault();
+            const title = document.getElementById('newMatchTitle').value;
+            const pitchKey = document.getElementById('newMatchPitch').value;
+            const date = document.getElementById('newMatchDate').value;
+            const time = document.getElementById('newMatchTime').value;
+            const current = parseInt(document.getElementById('newMatchCurrent').value) || 1;
+            const total = parseInt(document.getElementById('newMatchTotal').value) || 10;
+            const cost = parseFloat(document.getElementById('newMatchCost').value) || 0;
+            const age = document.getElementById('newMatchAge').value;
+
+            let pitchName = pitchKey;
+            let lat = appState.userGps.lat;
+            let lng = appState.userGps.lng;
+            if (pitchKey === 'CUSTOM_GPS') pitchName = appState.userGps.label || `Live GPS Pitch (${lat.toFixed(4)}, ${lng.toFixed(4)})`;
+            else if (appState.pitches[pitchKey]) { lat = appState.pitches[pitchKey].lat; lng = appState.pitches[pitchKey].lng; }
+
+            socket.emit('create_match', {
+                id: Date.now(),
+                title, pitch: pitchName, lat, lng,
+                format: total <= 10 ? '5-a-side' : (total <= 14 ? '7-a-side' : '11-a-side'),
+                date, time, currentPlayers: current, totalPlayers: total,
+                cost, ageGroup: age, host: appState.currentUser.name,
+                neededPosition: 'Midfielder',
+                roster: [{ name: appState.currentUser.name, pos: appState.currentUser.position, age: Number(appState.currentUser.age) || 24 }]
+            });
+            closeCreateMatchModal();
+            showToast('Match published! It will stay active for 5 days.');
+        }
+
+        /* ---------- GPS & MAP ---------- */
+        function calculateHaversineKm(lat1, lon1, lat2, lon2) {
+            const R = 6371, rad = Math.PI / 180;
+            const dLat = (lat2 - lat1) * rad, dLon = (lon2 - lon1) * rad;
+            const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(dLon / 2) ** 2;
+            return (R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))).toFixed(1);
+        }
+
+        function requestLiveGPS(notify = false) {
+            if (!navigator.geolocation) return;
+            navigator.geolocation.getCurrentPosition((pos) => {
+                appState.userGps.lat = pos.coords.latitude;
+                appState.userGps.lng = pos.coords.longitude;
+                appState.userGps.label = 'Live Device GPS';
+                document.getElementById('gpsCoordsDisplay').innerText = `GPS Locked: ${appState.userGps.lat.toFixed(4)}° N, ${appState.userGps.lng.toFixed(4)}° E`;
+                updateAllPitchDistances();
+                renderHomeMatches();
+                if (notify) showToast('Live GPS synced!');
+            }, () => { updateAllPitchDistances(); });
+        }
+
+        function updateAllPitchDistances() {
+            Object.keys(appState.pitches).forEach(key => {
+                const p = appState.pitches[key];
+                const km = calculateHaversineKm(appState.userGps.lat, appState.userGps.lng, p.lat, p.lng);
+                const badge = document.getElementById(`dist-${key}`);
+                if (badge) badge.innerText = `(${km} km)`;
+            });
+        }
+
+        function selectMapPitch(name) {
+            const p = appState.pitches[name];
+            if (!p) return;
+            const km = calculateHaversineKm(appState.userGps.lat, appState.userGps.lng, p.lat, p.lng);
+            document.getElementById('mapPitchTitle').innerText = p.name;
+            document.getElementById('mapPitchAddress').innerText = p.address;
+            document.getElementById('mapPitchGpsTag').innerText = `GPS: ${p.lat.toFixed(4)}° N, ${p.lng.toFixed(4)}° E`;
+            document.getElementById('mapPitchDistance').innerText = `${km} km away`;
+            document.getElementById('mapPitchAmenities').innerText = p.amenities;
+            document.getElementById('mapPitchRate').innerText = p.rate;
+            document.getElementById('mapPitchSurface').innerText = p.surface;
+            document.getElementById('mapPitchImg').src = p.img;
+            document.getElementById('googleMapIframe').src = `https://maps.google.com/maps?q=${p.lat},${p.lng}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+            document.getElementById('externalGoogleMapsLink').href = `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}`;
+        }
+
+        function searchGoogleMapsPitch() {
+            const q = document.getElementById('mapSearchInput').value.trim();
+            if (!q) return;
+            const enc = encodeURIComponent(`${q} football pitch`);
+            document.getElementById('googleMapIframe').src = `https://maps.google.com/maps?q=${enc}&t=&z=14&ie=UTF8&iwloc=&output=embed`;
+        }
+
+        function applyCustomMapLocation() {
+            const lat = parseFloat(document.getElementById('customPinLat').value);
+            const lng = parseFloat(document.getElementById('customPinLng').value);
+            if (Number.isNaN(lat) || Number.isNaN(lng)) return showToast('Enter valid coordinates.');
+            const placeName = (document.getElementById('customPinName').value || '').trim() || `Custom Pin (${lat.toFixed(4)}, ${lng.toFixed(4)})`;
+            appState.userGps = { lat, lng, label: placeName };
+            appState.pitches[placeName] = { name: placeName, lat, lng, address: `GPS: ${lat.toFixed(4)}, ${lng.toFixed(4)}`, surface: 'Custom Pin', amenities: 'User Selected', rate: '1,750 EGP / Hour', img: 'https://images.unsplash.com/photo-1529900748604-07564a03e7a6?w=600&auto=format&fit=crop&q=80' };
+            document.getElementById('pickedLocationLabel').innerText = `Selected: ${placeName}`;
+            selectMapPitch(placeName);
+            showToast(`Location set to ${placeName}`);
+        }
+
+        function useSelectedPitchForNewMatch() {
+            const selectedName = document.getElementById('mapPitchTitle').innerText;
+            openCreateMatchModal();
+            const sel = document.getElementById('newMatchPitch');
+            if (!Array.from(sel.options).some(o => o.value === selectedName)) {
+                const opt = document.createElement('option');
+                opt.value = selectedName;
+                opt.text = selectedName;
+                sel.appendChild(opt);
+            }
+            sel.value = selectedName;
+            updateModalGpsPreview();
+        }
+
+        function updateModalGpsPreview() {
+            const val = document.getElementById('newMatchPitch').value;
+            const label = document.getElementById('modalGpsCoordsLabel');
+            const link = document.getElementById('modalGpsVerifyLink');
+            if (val === 'CUSTOM_GPS') {
+                label.innerText = `Live GPS: ${appState.userGps.lat.toFixed(4)}, ${appState.userGps.lng.toFixed(4)}`;
+                link.href = `https://www.google.com/maps/search/?api=1&query=${appState.userGps.lat},${appState.userGps.lng}`;
+            } else if (appState.pitches[val]) {
+                const p = appState.pitches[val];
+                label.innerText = `GPS: ${p.lat.toFixed(4)}, ${p.lng.toFixed(4)}`;
+                link.href = `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}`;
+            }
+        }
+
+        function pickNearestGpsPitchForModal() {
+            let nearest = '6th October Park', min = Infinity;
+            Object.keys(appState.pitches).forEach(k => {
+                const d = parseFloat(calculateHaversineKm(appState.userGps.lat, appState.userGps.lng, appState.pitches[k].lat, appState.pitches[k].lng));
+                if (d < min) { min = d; nearest = k; }
+            });
+            document.getElementById('newMatchPitch').value = nearest;
+            updateModalGpsPreview();
+            showToast(`Nearest pitch selected: ${nearest}`);
+        }
+
+        function filterByPitchName() {
+            const pitchName = document.getElementById('mapPitchTitle').innerText;
+            document.getElementById('homeCityFilter').value = pitchName;
+            switchTab('home');
+            applyHomeFilters();
+        }
+
+        /* ---------- QUEUE ---------- */
+        let isInMatchQueue = false;
+        function updateOnlineAndQueueUI(data) {
+            const badge = document.getElementById('liveOnlineBadge');
+            if (badge) badge.innerText = `${data.onlineCount || 1} Online`;
+            const queue = Array.isArray(data.queue) ? data.queue : [];
+            isInMatchQueue = queue.some(q => q.playerName === appState.currentUser.name);
+
+            const btn = document.getElementById('quickMatchBtn');
+            const status = document.getElementById('queueStatusText');
+            const pills = document.getElementById('liveQueuePills');
+
+            if (btn) {
+                btn.innerHTML = isInMatchQueue
+                    ? '<i class="fa-solid fa-spinner fa-spin"></i><span>Searching Players... (Leave)</span>'
+                    : '<i class="fa-solid fa-wand-magic-sparkles"></i><span>Find Match With Real Players</span>';
+            }
+            if (status) {
+                status.innerText = queue.length
+                    ? `${queue.length} player(s) waiting in queue—2 players auto-create a match!`
+                    : 'Click "Find Match With Real Players" to auto-pair with compatible players.';
+            }
+            if (pills) {
+                pills.innerHTML = queue.map(q => `<span class="bg-slate-950 border border-pitch/40 text-pitch px-3 py-1 rounded-full font-bold">${q.playerName} • ${q.format} (${q.ageGroup})</span>`).join('');
+            }
+        }
+
+        function toggleQuickMatchQueue() {
+            syncUserToServer();
+            if (isInMatchQueue) {
+                socket.emit('leave_queue', { playerName: appState.currentUser.name });
+                return showToast('Left queue.');
+            }
+            socket.emit('join_queue', {
+                playerName: appState.currentUser.name,
+                pos: appState.currentUser.position,
+                age: Number(appState.currentUser.age) || 24,
+                ageGroup: document.getElementById('qmAgeGroup').value,
+                format: document.getElementById('qmFormat').value,
+                lat: appState.userGps.lat,
+                lng: appState.userGps.lng,
+                pitchName: appState.userGps.label
+            });
+            showToast('Joined live queue!');
+        }
+
+        /* ---------- USERS, FRIENDS, LEADERBOARD, SCOUT, TOURNAMENTS ---------- */
+        function updateUserDisplays() {
+            const u = appState.currentUser;
+            document.getElementById('currentUserName').innerText = u.name;
+            document.getElementById('currentUserSub').innerText = `${(u.position || 'MID').slice(0, 3).toUpperCase()} • ${u.age}y`;
+            document.getElementById('profileNameDisplay').innerText = u.name;
+            document.getElementById('profilePosDisplay').innerText = `${u.position} • ${u.age} Years Old`;
+            document.getElementById('settingName').value = u.name;
+            document.getElementById('settingAge').value = u.age;
+            document.getElementById('settingPos').value = u.position;
+            document.getElementById('friendsCountBadge').innerText = (u.friends || []).length;
+            document.getElementById('profStatFriends').innerText = (u.friends || []).length;
+            document.getElementById('profStatMatches').innerText = appState.matches.length;
+            document.getElementById('profStatScout').innerText = u.scoutOptIn ? 'Active' : 'Off';
+
+            const scoutBtn = document.getElementById('scoutOptInBtn');
+            if (scoutBtn) scoutBtn.innerText = u.scoutOptIn ? 'Opted-In (Active)' : 'Opt-In My Profile';
+        }
+
+        function saveUserSettings(e) {
+            e.preventDefault();
+            const newName = document.getElementById('settingName').value.trim();
+            if (!newName) return;
+            appState.currentUser.name = newName;
+            appState.currentUser.age = parseInt(document.getElementById('settingAge').value) || 24;
+            appState.currentUser.position = document.getElementById('settingPos').value;
+            syncUserToServer();
+            const savedLang = localStorage.getItem('playmate_lang_v4') || 'en';
+            const langSel = document.getElementById('optLanguage');
+            if (langSel) langSel.value = savedLang;
+            applyLanguageMode(savedLang, false);
+            renderOngoingTournament();
+            updateUserDisplays();
+            showToast('User profile saved on server!');
+        }
+
+        function openAddFriendModal() { document.getElementById('addFriendModal').classList.remove('hidden'); }
+        function closeAddFriendModal() { document.getElementById('addFriendModal').classList.add('hidden'); }
+
+        function handleAddFriendSubmit(e) {
+            e.preventDefault();
+            const friendName = document.getElementById('newFriendNameInput').value.trim();
+            if (!friendName) return;
+            addFriendByName(friendName);
+            document.getElementById('newFriendNameInput').value = '';
+            closeAddFriendModal();
+        }
+
+        function addFriendByName(friendName) {
+            if (friendName.toLowerCase() === appState.currentUser.name.toLowerCase()) {
+                return showToast('You cannot add yourself.');
+            }
+            if (!Array.isArray(appState.currentUser.friends)) appState.currentUser.friends = [];
+            if (!appState.currentUser.friends.some(f => f.toLowerCase() === friendName.toLowerCase())) {
+                appState.currentUser.friends.push(friendName);
+                persistUserLocal();
+            }
+            socket.emit('add_friend', { userName: appState.currentUser.name, friendName });
+            const savedLang = localStorage.getItem('playmate_lang_v4') || 'en';
+            const langSel = document.getElementById('optLanguage');
+            if (langSel) langSel.value = savedLang;
+            applyLanguageMode(savedLang, false);
+            renderOngoingTournament();
+            updateUserDisplays();
+            renderFriends();
+            renderDirectory();
+            showToast(`Added ${friendName} to your friends!`);
+        }
+
+        function removeFriendByName(friendName) {
+            appState.currentUser.friends = (appState.currentUser.friends || []).filter(f => f.toLowerCase() !== friendName.toLowerCase());
+            persistUserLocal();
+            socket.emit('remove_friend', { userName: appState.currentUser.name, friendName });
+            const savedLang = localStorage.getItem('playmate_lang_v4') || 'en';
+            const langSel = document.getElementById('optLanguage');
+            if (langSel) langSel.value = savedLang;
+            applyLanguageMode(savedLang, false);
+            renderOngoingTournament();
+            updateUserDisplays();
+            renderFriends();
+            renderDirectory();
+            showToast(`Removed ${friendName}.`);
+        }
+
+        function renderFriends() {
+            const grid = document.getElementById('friendsGrid');
+            const friends = appState.currentUser.friends || [];
+            if (!friends.length) {
+                grid.innerHTML = '<div class="col-span-full bg-cardBg border border-slateBorder rounded-2xl p-6 text-xs text-slate-400">No friends added yet. Click "+ Add User / Friend" or add any saved player below.</div>';
+                return;
+            }
+            grid.innerHTML = friends.map(fname => {
+                const info = appState.serverUsers.find(u => (u.name || '').toLowerCase() === fname.toLowerCase()) || { name: fname, pos: 'Player', age: 24 };
+                return `
+                <div class="bg-cardBg border border-slateBorder rounded-3xl p-5 flex items-center justify-between gap-3">
+                    <div>
+                        <h4 class="font-bold text-white text-sm">${info.name}</h4>
+                        <p class="text-xs text-slate-400">${info.pos} • ${info.age} yrs</p>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <button onclick="showToast('Match invite sent to ${info.name}!')" class="bg-pitch text-black font-extrabold px-3 py-1.5 rounded-lg text-xs">Invite</button>
+                        <button onclick="removeFriendByName('${info.name.replace(/'/g, "\\'")}')" class="bg-slate-800 hover:bg-red-600 text-slate-300 hover:text-white px-2.5 py-1.5 rounded-lg text-xs"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function renderDirectory() {
+            const grid = document.getElementById('allUsersDirectoryGrid');
+            const q = (document.getElementById('directorySearch').value || '').toLowerCase();
+            const myName = (appState.currentUser.name || '').toLowerCase();
+            const myFriends = (appState.currentUser.friends || []).map(f => f.toLowerCase());
+
+            const others = appState.serverUsers.filter(u =>
+                (u.name || '').toLowerCase() !== myName &&
+                ((u.name || '').toLowerCase().includes(q) || (u.pos || '').toLowerCase().includes(q))
+            );
+
+            if (!others.length) {
+                grid.innerHTML = '<div class="col-span-full text-xs text-slate-500">Other players will appear here automatically as soon as they open the link and save their profile.</div>';
+                return;
+            }
+
+            grid.innerHTML = others.map(u => {
+                const alreadyFriend = myFriends.includes((u.name || '').toLowerCase());
+                return `
+                <div class="bg-cardBg border border-slateBorder rounded-3xl p-5 flex items-center justify-between gap-3">
+                    <div>
+                        <h4 class="font-bold text-white text-sm">${u.name}</h4>
+                        <p class="text-xs text-slate-400">${u.pos} • ${u.age} yrs</p>
+                    </div>
+                    ${alreadyFriend
+                        ? '<span class="text-xs font-bold text-pitch"><i class="fa-solid fa-check mr-1"></i>Friend</span>'
+                        : `<button onclick="addFriendByName('${u.name.replace(/'/g, "\\'")}')" class="bg-slate-800 hover:bg-pitch hover:text-black text-white font-bold px-3 py-1.5 rounded-lg text-xs transition">+ Add</button>`}
+                </div>`;
+            }).join('');
+        }
+
+        function sortLeaderboardBy(key) {
+            appState.leaderboardSort = key;
+            renderLeaderboard();
+        }
+
+        function renderLeaderboard() {
+            const body = document.getElementById('leaderboardBody');
+            const users = [...appState.serverUsers];
+            users.sort((a, b) => (b[appState.leaderboardSort] || 0) - (a[appState.leaderboardSort] || 0));
+
+            if (!users.length) {
+                body.innerHTML = '<tr><td colspan="7" class="py-6 px-6 text-center text-slate-500">Save your profile in Settings to appear on the live leaderboard!</td></tr>';
+                return;
+            }
+            body.innerHTML = users.map((p, idx) => `
+                <tr class="hover:bg-slate-900/50">
+                    <td class="py-4 px-6 font-black text-pitch">#${idx + 1}</td>
+                    <td class="py-4 px-6 font-bold text-white">${p.name}</td>
+                    <td class="py-4 px-6 text-slate-400">${p.pos}</td>
+                    <td class="py-4 px-6">${p.age}</td>
+                    <td class="py-4 px-6 font-bold text-white">${p.goals || 0}</td>
+                    <td class="py-4 px-6 text-cyan-400">${p.assists || 0}</td>
+                    <td class="py-4 px-6 font-black text-pitch">${Number(p.rating || 8.5).toFixed(1)}</td>
+                </tr>
+            `).join('');
+        }
+
+        function toggleScoutOptIn() {
+            appState.currentUser.scoutOptIn = !appState.currentUser.scoutOptIn;
+            syncUserToServer();
+            const savedLang = localStorage.getItem('playmate_lang_v4') || 'en';
+            const langSel = document.getElementById('optLanguage');
+            if (langSel) langSel.value = savedLang;
+            applyLanguageMode(savedLang, false);
+            renderOngoingTournament();
+            updateUserDisplays();
+            showToast(appState.currentUser.scoutOptIn ? 'Your profile is now live in Scout Hub!' : 'Removed from Scout Hub.');
+        }
+
+        
+        const ONGOING_TOURNAMENT_DATA = {
+            name: '6th October Champions Cup 2026',
+            fixtures: [
+                { id: 1, home: 'Cairo Tigers FC', away: 'Nile Warriors', score: '3 - 2', status: 'LIVE • 38\'', pitch: '6th October Park' },
+                { id: 2, home: 'Downtown Strikers', away: 'Giza Falcons FC', score: '2 - 2', status: 'FT', pitch: 'Cairo Turf Arena' },
+                { id: 3, home: 'Zamalek Youth XI', away: 'October United', score: 'vs', status: '21:30', pitch: '6th October Park' }
+            ],
+            standings: [
+                { team: 'Cairo Tigers FC', pts: 7, w: 2, d: 1, l: 0 },
+                { team: 'Downtown Strikers', pts: 5, w: 1, d: 2, l: 0 },
+                { team: 'Nile Warriors', pts: 4, w: 1, d: 1, l: 1 },
+                { team: 'Giza Falcons FC', pts: 2, w: 0, d: 2, l: 1 }
+            ]
+        };
+
+        let scoutShortlistOnly = false;
+
+        function getScoutPrefs() {
+            try {
+                const raw = localStorage.getItem('playmate_scout_prefs_v4');
+                if (raw) return JSON.parse(raw);
+            } catch (_) {}
+            return {
+                role: 'Player Prospect',
+                club: 'Independent',
+                mode: 'Open Trials',
+                openTrials: true,
+                shareStats: true,
+                youthGuardian: true,
+                shortlist: []
+            };
+        }
+
+        function saveScoutPrefs(prefs) {
+            try { localStorage.setItem('playmate_scout_prefs_v4', JSON.stringify(prefs)); } catch (_) {}
+        }
+
+        function openScoutOptionsModal() {
+            const p = getScoutPrefs();
+            const r = document.getElementById('scoutOptRole');
+            const c = document.getElementById('scoutOptClub');
+            const ft = document.getElementById('scoutOptFoot');
+            const av = document.getElementById('scoutOptAvailability');
+            const ot = document.getElementById('scoutOptOpenTrials');
+            const ss = document.getElementById('scoutOptShareStats');
+            const yg = document.getElementById('scoutOptYouthGuardian');
+            const vc = document.getElementById('scoutOptVideoClips');
+            const fr = document.getElementById('scoutOptFitnessReport');
+            const aa = document.getElementById('scoutOptAcademyAlerts');
+            const ds = document.getElementById('scoutOptDirectScoutChat');
+            if (r) r.value = p.role || 'Player Prospect';
+            if (c) c.value = p.club || '';
+            if (ft) ft.value = p.foot || 'Right Foot';
+            if (av) av.value = p.availability || 'Evenings & Weekends';
+            if (ot) ot.checked = p.openTrials !== false;
+            if (ss) ss.checked = p.shareStats !== false;
+            if (yg) yg.checked = p.youthGuardian !== false;
+            if (vc) vc.checked = p.videoClips !== false;
+            if (fr) fr.checked = Boolean(p.fitnessReport);
+            if (aa) aa.checked = p.academyAlerts !== false;
+            if (ds) ds.checked = p.directScoutChat !== false;
+            document.getElementById('scoutOptionsModal').classList.remove('hidden');
+        }
+
+        function closeScoutOptionsModal() {
+            document.getElementById('scoutOptionsModal').classList.add('hidden');
+        }
+
+        function handleSaveScoutOptions(e) {
+            e.preventDefault();
+            const p = getScoutPrefs();
+            p.role = document.getElementById('scoutOptRole').value;
+            p.club = (document.getElementById('scoutOptClub').value || 'Independent').trim();
+            p.foot = document.getElementById('scoutOptFoot').value;
+            p.availability = document.getElementById('scoutOptAvailability').value;
+            p.openTrials = document.getElementById('scoutOptOpenTrials').checked;
+            p.shareStats = document.getElementById('scoutOptShareStats').checked;
+            p.youthGuardian = document.getElementById('scoutOptYouthGuardian').checked;
+            p.videoClips = document.getElementById('scoutOptVideoClips').checked;
+            p.fitnessReport = document.getElementById('scoutOptFitnessReport').checked;
+            p.academyAlerts = document.getElementById('scoutOptAcademyAlerts').checked;
+            p.directScoutChat = document.getElementById('scoutOptDirectScoutChat').checked;
+            saveScoutPrefs(p);
+            closeScoutOptionsModal();
+            renderScoutGrid();
+            showToast('All scout & trial options saved!');
+        }
+
+        function simulateLiveGoal() {
+            const liveFix = ONGOING_TOURNAMENT_DATA.fixtures[0];
+            if (!liveFix) return;
+            const parts = liveFix.score.split('-').map(s => parseInt(s.trim(), 10) || 0);
+            const homeGoal = Math.random() >= 0.45;
+            if (homeGoal) parts[0] += 1;
+            else parts[1] += 1;
+            liveFix.score = `${parts[0]} - ${parts[1]}`;
+            const topTeam = ONGOING_TOURNAMENT_DATA.standings[homeGoal ? 0 : 2];
+            if (topTeam) topTeam.pts += 1;
+            renderOngoingTournament();
+            showToast(`GOAL! ${homeGoal ? liveFix.home : liveFix.away} scores (${liveFix.score})`);
+        }
+
+        function saveScoutQuickPrefs() {
+            const p = getScoutPrefs();
+            const m = document.getElementById('scoutActiveMode');
+            if (m) p.mode = m.value;
+            saveScoutPrefs(p);
+            showToast(`Scout focus: ${p.mode}`);
+        }
+
+        function toggleShortlistView() {
+            scoutShortlistOnly = !scoutShortlistOnly;
+            const btn = document.getElementById('shortlistFilterBtn');
+            if (btn) {
+                btn.classList.toggle('bg-pitch', scoutShortlistOnly);
+                btn.classList.toggle('text-black', scoutShortlistOnly);
+            }
+            renderScoutGrid();
+        }
+
+        function toggleScoutShortlist(playerName) {
+            const p = getScoutPrefs();
+            p.shortlist = Array.isArray(p.shortlist) ? p.shortlist : [];
+            const idx = p.shortlist.findIndex(x => x.toLowerCase() === playerName.toLowerCase());
+            if (idx > -1) {
+                p.shortlist.splice(idx, 1);
+                showToast(`Removed ${playerName} from shortlist.`);
+            } else {
+                p.shortlist.push(playerName);
+                showToast(`Shortlisted ${playerName} for scouting!`);
+            }
+            saveScoutPrefs(p);
+            renderScoutGrid();
+        }
+
+        function renderOngoingTournament() {
+            const fxEl = document.getElementById('ongoingFixturesList');
+            const stEl = document.getElementById('ongoingStandingsList');
+            if (fxEl) {
+                fxEl.innerHTML = ONGOING_TOURNAMENT_DATA.fixtures.map(f => `
+                    <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 flex items-center justify-between gap-2">
+                        <div class="font-bold text-white">${f.home} <span class="text-pitch mx-1">${f.score}</span> ${f.away}</div>
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${f.status.includes('LIVE') ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40' : 'bg-slate-800 text-slate-300'}">${f.status}</span>
+                    </div>
+                `).join('');
+            }
+            if (stEl) {
+                stEl.innerHTML = ONGOING_TOURNAMENT_DATA.standings.map((row, idx) => `
+                    <div class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 flex items-center justify-between">
+                        <div class="flex items-center space-x-2">
+                            <span class="font-black text-pitch">#${idx + 1}</span>
+                            <span class="font-bold text-white">${row.team}</span>
+                        </div>
+                        <span class="font-mono text-slate-300"><strong class="text-pitch">${row.pts} PTS</strong> • ${row.w}W ${row.d}D ${row.l}L</span>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function renderScoutGrid() {
+            const container = document.getElementById('scoutCardsGrid');
+            const prefs = getScoutPrefs();
+            const shortlist = Array.isArray(prefs.shortlist) ? prefs.shortlist : [];
+            const cntEl = document.getElementById('scoutShortlistCount');
+            if (cntEl) cntEl.innerText = shortlist.length;
+
+            const roleFilter = document.getElementById('scoutRoleFilter')?.value || 'ALL';
+            const posFilter = document.getElementById('scoutPosFilter')?.value || 'ALL';
+            const ageFilter = document.getElementById('scoutAgeFilter')?.value || 'ALL';
+
+            let optedIn = appState.serverUsers.filter(u => u.scoutOptIn);
+            if (!optedIn.length && appState.currentUser && appState.currentUser.scoutOptIn) {
+                optedIn = [{ name: appState.currentUser.name, pos: appState.currentUser.position, age: appState.currentUser.age, rating: 8.5, scoutOptIn: true }];
+            }
+
+            optedIn = optedIn.filter(p => {
+                const ageNum = Number(p.age) || 24;
+                const matchPos = posFilter === 'ALL' || (p.pos || '').toLowerCase() === posFilter.toLowerCase();
+                const matchAge = ageFilter === 'ALL' ||
+                    (ageFilter === '12-17' && ageNum >= 12 && ageNum <= 17) ||
+                    (ageFilter === '18-25' && ageNum >= 18 && ageNum <= 25) ||
+                    (ageFilter === '26-35' && ageNum >= 26 && ageNum <= 35);
+                const isShort = shortlist.some(s => s.toLowerCase() === (p.name || '').toLowerCase());
+                const matchShort = !scoutShortlistOnly || isShort;
+                return matchPos && matchAge && matchShort;
+            });
+
+            if (!optedIn.length) {
+                container.innerHTML = '<div class="col-span-full bg-cardBg border border-slateBorder rounded-2xl p-6 text-xs text-slate-400">No players match the current scout filter or shortlist. Click "Opt-In My Profile" or adjust filters.</div>';
+                return;
+            }
+
+            container.innerHTML = optedIn.map(p => {
+                const isShort = shortlist.some(s => s.toLowerCase() === (p.name || '').toLowerCase());
+                const badgeRole = roleFilter === 'ALL' ? (prefs.role || 'Prospect') : roleFilter;
+                return `
+                <div class="bg-cardBg border border-slateBorder rounded-3xl p-6 space-y-3">
+                    <div class="flex justify-between items-start gap-2">
+                        <div>
+                            <span class="text-[10px] uppercase font-extrabold text-emerald-400">${badgeRole}</span>
+                            <h3 class="text-lg font-black text-white">${p.name}</h3>
+                            <p class="text-xs text-pitch font-bold">${p.pos} • Age ${p.age}</p>
+                        </div>
+                        <span class="bg-slate-900 border border-slate-800 text-yellow-400 text-xs font-bold px-2.5 py-1 rounded-full"><i class="fa-solid fa-star"></i> ${Number(p.rating || 8.5).toFixed(1)}</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="showToast('Trial & scout evaluation invite sent to ${p.name}!')" class="flex-grow bg-slate-800 hover:bg-slate-700 text-white font-bold py-2.5 rounded-xl text-xs border border-slate-700 transition">Invite to Trial</button>
+                        <button onclick="toggleScoutShortlist('${(p.name || '').replace(/'/g, "\'")}')" class="${isShort ? 'bg-pitch text-black' : 'bg-slate-900 text-pitch border border-pitch/40'} font-extrabold px-3.5 py-2.5 rounded-xl text-xs transition">${isShort ? 'Shortlisted' : '+ Shortlist'}</button>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function openRegisterTeamModal() { document.getElementById('registerTeamModal').classList.remove('hidden'); }
+        function closeRegisterTeamModal() { document.getElementById('registerTeamModal').classList.add('hidden'); }
+        function handleRegisterTeamSubmit(e) {
+            e.preventDefault();
+            const teamName = document.getElementById('newTeamNameInput').value.trim();
+            if (!teamName) return;
+            socket.emit('register_tournament_team', { teamName, captainName: appState.currentUser.name });
+            document.getElementById('newTeamNameInput').value = '';
+            closeRegisterTeamModal();
+            showToast(`Registered ${teamName}!`);
+        }
+
+        function renderTournaments() {
+            renderOngoingTournament();
+            const list = document.getElementById('registeredTeamsList');
+            const teams = (appState.tournaments[0] && appState.tournaments[0].teams) || [];
+            list.innerHTML = teams.map((t, i) => `
+                <div class="bg-slate-950 border border-slate-800 p-3.5 rounded-xl flex items-center justify-between text-xs">
+                    <span class="font-bold text-white">${t}</span>
+                    <span class="text-pitch font-black">#${i + 1}</span>
+                </div>
+            `).join('');
+        }
+
+        /* ---------- FILTERS & TOAST ---------- */
+        function applyHomeFilters() {
+            const pitchFmt = document.getElementById('homePitchFilter').value;
+            const ageGroup = document.getElementById('homeAgeFilter').value;
+            const city = document.getElementById('homeCityFilter').value;
+            const filtered = appState.matches.filter(m =>
+                (pitchFmt === 'ALL' || m.format === pitchFmt) &&
+                (ageGroup === 'ALL' || m.ageGroup === ageGroup) &&
+                (city === 'ALL' || m.pitch === city)
+            );
+            renderHomeMatches(filtered);
+        }
+
+        function resetFilters() {
+            document.getElementById('homePitchFilter').value = 'ALL';
+            document.getElementById('homeAgeFilter').value = 'ALL';
+            document.getElementById('homeCityFilter').value = 'ALL';
+            renderHomeMatches();
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').innerText = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => { toast.classList.add('translate-y-24', 'opacity-0'); }, 3000);
+        }
+
+        document.getElementById('pmShare').addEventListener('click', () => {
+            window.open('/qr', '_blank');
+        });
+
+        
+        
+        const PM_TRANSLATIONS = {
+            ar: {
+                brandSub: "البحث عن فرق وتنسيق المباريات",
+                navHome: "الرئيسية",
+                navFindMatch: "ابحث عن مباراة",
+                navMap: "خريطة الملاعب",
+                navTournaments: "البطولات",
+                navLeaderboard: "المتصدرون",
+                navTalent: "اكتشاف المواهب",
+                navFriends: "الأصدقاء",
+                createMatchBtn: "إنشاء مباراة",
+                heroBadge: "تنسيق مباريات مباشر",
+                heroAutoClear: "تنتهي المباريات تلقائياً بعد 5 أيام",
+                heroTitleLine1: "اعثر على فريقك.",
+                heroTitleLine2: "العب لعبتك.",
+                heroDesc: "انضم إلى مباريات محلية مباشرة، وتواصل تلقائياً مع اللاعبين القريبين، واحفظ ملفك الشخصي، وأضف أصدقاء عبر الأجهزة.",
+                findMatchBtn: "ابحث عن مباراة",
+                organizeMatchBtn: "نظّم مباراة",
+                qrBtn: "رمز QR الدائم",
+                liveQueueTitle: "منسق المباريات الذكي وقائمة الانتظار المباشرة",
+                liveQueueDesc: "يُطابق اللاعبين حسب نظام اللعب والفئة العمرية والموقع فوراً.",
+                quickMatchFind: "ابحث عن مباراة مع لاعبين حقيقيين",
+                quickMatchLeave: "جاري البحث... (مغادرة)",
+                liveOpenMatches: "المباريات المفتوحة المباشرة",
+                viewAllMatches: "عرض كل المباريات",
+                settingsTitle: "إعدادات بلاي ميت مصر (24 خياراً)",
+                settingsSubtitle: "المظهر، العملة (ج.م)، التوثيق، الإشعارات، الخصوصية والأمان",
+                saveSettingsBtn: "حفظ جميع الإعدادات الـ 24 ومزامنة الملف",
+                verifyModalTitle: "توثيق بلاي ميت مصر",
+                verifyModalSub: "البطاقة الشخصية، جواز السفر، أو موافقة ولي الأمر (تخطي اختياري)",
+                skipBtn: "تخطي الآن",
+                saveVerifyBtn: "حفظ التوثيق"
+            }
+        };
+
+        let pmOriginalEnglish = null;
+
+        function captureEnglishOriginals() {
+            if (pmOriginalEnglish) return;
+            pmOriginalEnglish = {
+                brandSub: document.querySelector('header .text-\\[10px\\]')?.textContent || '',
+                heroTitleLine1: document.querySelector('#tab-home h1')?.childNodes[0]?.textContent || '',
+                heroTitleLine2: document.querySelector('#tab-home h1 span')?.textContent || '',
+                heroDesc: document.querySelector('#tab-home h1 + p')?.textContent || '',
+                liveQueueTitle: document.querySelector('#tab-home h3')?.textContent || '',
+                settingsTitle: document.querySelector('#tab-settings h2')?.textContent || ''
+            };
+        }
+
+        function applyLanguageMode(lang, notify = false) {
+            captureEnglishOriginals();
+            const isAr = lang === 'ar';
+            document.documentElement.setAttribute('lang', isAr ? 'ar' : 'en');
+            document.documentElement.setAttribute('dir', isAr ? 'rtl' : 'ltr');
+            document.body.style.direction = isAr ? 'rtl' : 'ltr';
+            document.body.style.textAlign = isAr ? 'right' : 'left';
+            try { localStorage.setItem('playmate_lang_v4', lang); } catch (_) {}
+
+            const t = PM_TRANSLATIONS.ar;
+            const setText = (sel, arVal, enVal) => {
+                const el = document.querySelector(sel);
+                if (el) el.textContent = isAr ? arVal : enVal;
+            };
+
+            setText('header span.block.text-\\[10px\\]', t.brandSub, pmOriginalEnglish.brandSub);
+            setText('#nav-home span', t.navHome, 'Home');
+            setText('#nav-find-match span', t.navFindMatch, 'Find Match');
+            setText('#nav-map span', t.navMap, 'Pitch Map');
+            setText('#nav-tournaments span', t.navTournaments, 'Tournaments');
+            setText('#nav-leaderboard span', t.navLeaderboard, 'Leaderboard');
+            setText('#nav-talent span', t.navTalent, 'Scout Hub');
+            setText('#nav-friends span:first-of-type', t.navFriends, 'Friends');
+            setText('header button[onclick="openCreateMatchModal()"] span', t.createMatchBtn, 'Create Match');
+            setText('#tab-home h1 span', t.heroTitleLine2, pmOriginalEnglish.heroTitleLine2);
+            setText('#tab-home h1 + p', t.heroDesc, pmOriginalEnglish.heroDesc);
+            setText('#tab-home h3', t.liveQueueTitle, pmOriginalEnglish.liveQueueTitle);
+            setText('#tab-settings h2', t.settingsTitle, pmOriginalEnglish.settingsTitle);
+
+            const h1 = document.querySelector('#tab-home h1');
+            if (h1 && h1.childNodes[0]) {
+                h1.childNodes[0].textContent = isAr ? t.heroTitleLine1 + ' ' : pmOriginalEnglish.heroTitleLine1;
+            }
+
+            if (notify) {
+                showToast(isAr ? 'تم التفعيل إلى اللغة العربية (RTL)' : 'Switched to English (LTR)');
+            }
+        }
+
+        const MASTER_KEY_EG = "PM-MASTER-EG-2026";
+        const ADMIN_30_KEY_EG = "PM2026EGYPTADMINMASTERKEY99887";
+
+        function applyThemeMode(mode) {
+            const isLight = mode === "light";
+            document.documentElement.classList.toggle("light-theme", isLight);
+            try { localStorage.setItem("playmate_theme_v4", mode); } catch (_) {}
+        }
+
+        function openVerificationModal() {
+            document.getElementById("verificationModal").classList.remove("hidden");
+        }
+
+        function skipVerificationModal() {
+            document.getElementById("verificationModal").classList.add("hidden");
+            try { localStorage.setItem("playmate_verify_skipped", "1"); } catch (_) {}
+            showToast("Skipped verification for now.");
+        }
+
+        function handleVerificationSubmit(e) {
+            e.preventDefault();
+            const docType = document.getElementById("verifyDocType").value;
+            const docVal = (document.getElementById("verifyDocNumber").value || "").trim();
+            try {
+                localStorage.setItem("playmate_verification_v4", JSON.stringify({ docType, docVal, verified: true }));
+            } catch (_) {}
+            document.getElementById("verificationModal").classList.add("hidden");
+            showToast("Verification details saved!");
+        }
+
+        function unlockWithMasterAndAdminKeys() {
+            const mk = (document.getElementById("masterKeyInput").value || "").trim();
+            const ak = (document.getElementById("admin30KeyInput").value || "").trim();
+            if (mk === MASTER_KEY_EG && ak === ADMIN_30_KEY_EG && ak.length === 30) {
+                appState.hostToken = ak;
+                sessionStorage.setItem("playmate_host_token", ak);
+                updateHostUIState();
+                renderHomeMatches();
+                renderFindMatches();
+                renderHostMatchManager();
+                showToast("Master Key & 30-char Admin Key verified! Delete buttons active.");
+            } else {
+                showToast("Invalid Master Key or 30-character Admin Key.");
+            }
+        }
+
+        window.onload = function () {
+            const savedLang = localStorage.getItem('playmate_lang_v4') || 'en';
+            const langSel = document.getElementById('optLanguage');
+            if (langSel) langSel.value = savedLang;
+            applyLanguageMode(savedLang, false);
+            renderOngoingTournament();
+            updateUserDisplays();
+            updateHostUIState();
+            requestLiveGPS(false);
+            updateAllPitchDistances();
+            syncUserToServer();
+        };
+    </script>
+</body>
+</html>

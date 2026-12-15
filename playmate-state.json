@@ -1,0 +1,73 @@
+{
+  "matches": [
+    {
+      "id": 1,
+      "title": "Friday Night Turf Showdown",
+      "pitch": "6th October Park",
+      "lat": 29.9723,
+      "lng": 30.943,
+      "format": "5-a-side",
+      "date": "2026-12-18",
+      "time": "20:00 - 21:00",
+      "currentPlayers": 3,
+      "totalPlayers": 10,
+      "cost": 400,
+      "ageGroup": "18-25",
+      "host": "Karim S.",
+      "neededPosition": "Goalkeeper",
+      "createdAt": 1797272243743,
+      "roster": [
+        {
+          "name": "Karim S.",
+          "pos": "Midfielder",
+          "age": 22
+        },
+        {
+          "name": "Omar H.",
+          "pos": "Defender",
+          "age": 23
+        },
+        {
+          "name": "Aly M.",
+          "pos": "Forward",
+          "age": 21
+        }
+      ]
+    }
+  ],
+  "chatMessages": {
+    "1": [
+      {
+        "sender": "Karim S.",
+        "text": "Welcome to PLAYMATE Egypt! Pitch #2 is booked.",
+        "time": "18:30",
+        "isHost": true
+      }
+    ]
+  },
+  "users": [
+    {
+      "name": "Player-5430",
+      "pos": "Midfielder",
+      "age": 24,
+      "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80",
+      "scoutOptIn": true,
+      "friends": [],
+      "goals": 0,
+      "assists": 0,
+      "rating": 8.5
+    }
+  ],
+  "tournaments": [
+    {
+      "id": "ramadan-2026",
+      "name": "Ramadan Night League 2026",
+      "teams": [
+        "Cairo Tigers FC",
+        "Nile Warriors",
+        "Downtown Strikers"
+      ]
+    }
+  ],
+  "queue": []
+}
